@@ -1,6 +1,6 @@
-// Run: node test.js   (no dependencies)
+// Run: node tests/test.js   (no dependencies)
 const assert = require('assert');
-const B = require('./bard.js');
+const B = require('../js/bard.js');
 
 // One day: sea temp now, the 4 days before it, max wind (km/h) and its direction (degrees)
 const day = (sst, prev, wind, dir) => ({ sst, prev, wind, dir });

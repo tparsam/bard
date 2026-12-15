@@ -6,7 +6,7 @@ A sea chart of the Al Dhafra coast that warns which days this week are cold and 
 
 Tatweer Hackathon Edition 2, Track 1 (Environment), Al Dhafra, UAE
 
-![The opening screen: a hand-drawn chart of the Al Dhafra coast, each stretch of coast marked by today's cold-stun risk, with a day ruler underneath](docs/opening.jpg)
+![The opening screen: a hand-drawn chart of the Al Dhafra coast, each stretch of coast marked by today's cold-stun risk, with a day ruler underneath](docs/screenshots/opening.jpg)
 
 ## Why we built this
 
@@ -39,9 +39,9 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
 4. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
 
 <p>
-<img src="docs/phone-chart.jpg" width="32%" alt="Phone: the chart, the title and the day ruler">
-<img src="docs/phone-found.jpg" width="32%" alt="Phone: the four steps if you find a turtle, and the red Call 800555 bar">
-<img src="docs/phone-arabic.jpg" width="32%" alt="Phone: the same page in Arabic">
+<img src="docs/screenshots/phone-chart.jpg" width="32%" alt="Phone: the chart, the title and the day ruler">
+<img src="docs/screenshots/phone-found.jpg" width="32%" alt="Phone: the four steps if you find a turtle, and the red Call 800555 bar">
+<img src="docs/screenshots/phone-arabic.jpg" width="32%" alt="Phone: the same page in Arabic">
 </p>
 
 ## What you can try right now
@@ -55,13 +55,13 @@ You do not need to be on the coast for any of this.
 - **Replay a real cold spell.** Switch the chart to January 2025 and step through it day by day.
 - **Read it in Arabic**, use it in dark mode (a night chart), or install it on your phone, where the last forecast stays readable without signal.
 
-![A stretch of coast opened on the chart: Bu Tinah and Marawah, High on Sunday, with the sea temperature, the wind, the tracked turtles nearby and the week ahead](docs/place-card.jpg)
+![A stretch of coast opened on the chart: Bu Tinah and Marawah, High on Sunday, with the sea temperature, the wind, the tracked turtles nearby and the week ahead](docs/screenshots/place-card.jpg)
 
 ## Where we are
 
 Today is 15 December 2026.
 
-What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node turtle-counts.js`).
+What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
 
 Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent.
 
@@ -72,7 +72,7 @@ We ran the score over the last two winters of real sea temperature and wind (Ope
 - **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard puts Bu Tinah and Marawah, where the most tracked turtles live, on **!! High alert**: the sea had cooled to 19.6 °C, with wind at 38 km/h from the north. The four days before it are already on **! Stay alert**.
 - **It does not cry wolf.** At Bu Tinah, Al Mirfa and Al Sila, "High alert" comes up on only 1 to 9 days in a whole winter, so when it appears, it is worth acting on.
 
-![The January 2025 replay at night: Bu Tinah and Marawah marked High on 22 January 2025, with the cold spell in the day ruler](docs/january-2025.jpg)
+![The January 2025 replay at night: Bu Tinah and Marawah marked High on 22 January 2025, with the cold spell in the day ruler](docs/screenshots/january-2025.jpg)
 
 ## Run it yourself
 
@@ -80,11 +80,24 @@ Plain files. No build step and no keys. Location and installing only work over H
 
 ```
 python3 -m http.server 8000     # then open http://localhost:8000
-node test.js                    # the risk rules, including the January 2025 replay
-node turtle-counts.js occurrence.txt   # rebuild the tracked-turtle counts
+node tests/test.js              # the risk rules, including the January 2025 replay
+node scripts/turtle-counts.js occurrence.txt   # rebuild the tracked-turtle counts
 ```
 
-Where things are: `index.html` is the page, with the chart and its controls. `bard.js` has the risk rules. `app.js` loads the forecasts, scores every stretch and fills the page in both languages. `sw.js` keeps the app and the last forecast available offline, and `manifest.webmanifest` lets it install. `DESIGN.md` describes the look.
+Where things are:
+
+```
+index.html            the page: the chart and its controls
+sw.js                 keeps the app and the last forecast available offline
+manifest.webmanifest  lets it install as an app
+js/bard.js            the risk rules
+js/app.js             loads the forecasts, scores every stretch, fills the page in both languages
+icons/                app icons
+tests/test.js         tests for the risk rules
+scripts/              turtle-counts.js, which rebuilds the tracked-turtle counts
+docs/                 DESIGN.md (the look) and the screenshots in this README
+proof/user-tests/     tester feedback, roles only
+```
 
 ## Credits
 

@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#efe5cd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b3552" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bard">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,18 +20,25 @@
   :root {
     --paper: #efe5cd; --paper-2: #e6d9bb; --ink: #2a221a; --ink-soft: #5b4b3a; --hand: #27486b;
     --sepia: #7a5532; --line: rgba(60, 44, 28, .55); --hair: rgba(60, 44, 28, .28);
-    --low: #27486b; --watch: #8a5a12; --high: #a32f26;
+    --low: #7a6200; --watch: #a04e00; --high: #a32f26; --place: #2f4558;
     --serif: "EB Garamond", "Iowan Old Style", Georgia, serif; --script: "La Belle Aurore", cursive;
     --ease: cubic-bezier(.16, 1, .3, 1);
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --paper: #0b3552; --paper-2: #0a2e47; --ink: #f6eedf; --ink-soft: #c9d6d6; --hand: #bcd6e6;
       --sepia: #d9b98a; --line: rgba(238, 246, 244, .45); --hair: rgba(238, 246, 244, .22);
-      --low: #bcd6e6; --watch: #e8c07a; --high: #ff9a8c;
+      --low: #f2d24b; --watch: #ffa04d; --high: #ff7a6e; --place: #d6e6f2;
     }
   }
+  :root[data-theme="dark"] {
+    --paper: #0b3552; --paper-2: #0a2e47; --ink: #f6eedf; --ink-soft: #c9d6d6; --hand: #bcd6e6;
+    --sepia: #d9b98a; --line: rgba(238, 246, 244, .45); --hair: rgba(238, 246, 244, .22);
+    --low: #f2d24b; --watch: #ffa04d; --high: #ff7a6e; --place: #d6e6f2;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
   html:lang(ar) { --serif: "Amiri", "EB Garamond", serif; --script: "Aref Ruqaa", "Amiri", serif; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -54,12 +61,13 @@
 
   /* Hero: the chart */
   .hero { position: relative; min-height: 100dvh; overflow: hidden; display: grid; align-content: start; }
-  #chart { width: 100%; height: auto; display: block; }
+  #chart { width: 100%; height: auto; display: block; position: relative; z-index: 1; }
   .title { text-align: center; padding: 1.5rem 1.25rem 0; position: relative; z-index: 1; pointer-events: none; }
   .title > * { pointer-events: auto; }
   .title h1 { font-weight: 400; font-size: clamp(4.5rem, 10.5vw, 8.5rem); line-height: .95; letter-spacing: -0.01em; margin: 0; }
   .title .hand { font-family: var(--script); color: var(--hand); font-size: clamp(1.15rem, 2.2vw, 1.55rem); margin: .6rem auto 0; max-width: 34ch; line-height: 1.35; }
-  #lang { position: absolute; top: .75rem; inset-inline-end: 1.25rem; z-index: 2; font: italic 1.05rem var(--serif); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; min-height: 44px; }
+  .toggles { position: absolute; top: .75rem; inset-inline-end: 1.25rem; z-index: 2; display: flex; gap: 1.1rem; }
+  .toggles button { font: italic 1.05rem var(--serif); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; min-height: 44px; padding: 0 .1rem; }
 
   /* Controls over the empty land at the foot of the chart */
   .deck { position: relative; z-index: 1; padding: 1rem 1.25rem 1.5rem; display: grid; gap: .9rem; justify-items: center; }
@@ -87,7 +95,7 @@
   /* The log card for one stretch */
   .card { width: min(560px, calc(100% - 2.5rem)); margin: 0 auto 1.25rem; z-index: 1; background: var(--paper-2); border: 1px solid var(--line); padding: 1.1rem 1.3rem 1rem; box-shadow: 0 3px 6px -3px rgba(60, 40, 15, .35); position: relative; }
   .card[hidden] { display: none; }
-  .card h3 { font-family: var(--script); font-weight: 400; color: var(--sepia); font-size: 1.7rem; margin: 0 2.5rem .1rem 0; line-height: 1.25; }
+  .card h3 { font-family: var(--script); font-weight: 400; color: var(--place); font-size: 1.7rem; margin: 0 2.5rem .1rem 0; line-height: 1.25; }
   html[dir="rtl"] .card h3 { margin: 0 0 .1rem 2.5rem; }
   .card .close { position: absolute; top: .35rem; inset-inline-end: .5rem; background: none; border: 0; font-size: 1.6rem; line-height: 1; min-width: 44px; min-height: 44px; cursor: pointer; color: var(--ink-soft); }
   .card .verdict { font-variant: small-caps; letter-spacing: .04em; font-weight: 500; font-size: 1.2rem; margin: 0; }
@@ -105,13 +113,13 @@
   .caption { text-align: center; font-style: italic; font-size: .85rem; color: var(--ink-soft); margin: 0; padding: 0 1rem 1rem; }
   @media (min-width: 900px) {
     .hero { display: block; }
-    #chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #chart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
     .title { padding-top: 5vh; }
     .deck { position: absolute; left: 0; right: 0; bottom: 2rem; padding-bottom: 0; gap: .5rem; }
     .card { position: absolute; top: 5.5rem; inset-inline-start: 2rem; width: min(400px, 29vw); margin: 0; }
     .caption { position: absolute; bottom: .6rem; left: 0; right: 0; padding: 0; z-index: 1; }
   }
-  @media (max-width: 899px) { .hero { min-height: auto; } #lang { background: var(--paper); padding: 0 .6rem; } }
+  @media (max-width: 899px) { .hero { min-height: auto; } .toggles { background: var(--paper); padding: 0 .6rem; } }
 
   /* Chart marks */
   #chart .mk { cursor: pointer; }
@@ -125,7 +133,7 @@
   #chart .mk[data-l="watch"] circle.ring { stroke: var(--watch); }
   #chart .mk[data-l="high"] circle.ring { stroke: var(--high); }
   #chart .mk:hover text, #chart .mk.sel text { text-decoration: underline; }
-  #chart text { font-family: var(--script); fill: var(--sepia); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
+  #chart text { font-family: var(--script); fill: var(--place); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
   #chart tspan.lvl { font-family: var(--serif); font-variant: small-caps; letter-spacing: .06em; fill: var(--ink-soft); }
   #chart tspan.lvl[data-l="watch"] { fill: var(--watch); font-weight: 600; font-size: 1.15em; }
   #chart tspan.lvl[data-l="high"] { fill: var(--high); font-weight: 600; font-size: 1.25em; }
@@ -161,7 +169,7 @@
   ol.places { list-style: none; padding: 0; margin: 0; counter-reset: p; }
   .place { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr auto; gap: .1rem .75rem; padding: .65rem 0; border-bottom: 1px solid var(--hair); }
   .place::before { content: counter(p, lower-roman) "."; font-style: italic; color: var(--ink-soft); grid-row: span 2; }
-  .place .n { font-family: var(--script); color: var(--sepia); font-size: 1.3rem; line-height: 1.3; }
+  .place .n { font-family: var(--script); color: var(--place); font-size: 1.3rem; line-height: 1.3; }
   .place .lv { font-variant: small-caps; letter-spacing: .04em; font-weight: 500; }
   .lv[data-l="low"] { color: var(--low); } .lv[data-l="watch"] { color: var(--watch); } .lv[data-l="high"] { color: var(--high); }
   .place .why { grid-column: 2 / -1; font-style: italic; color: var(--ink-soft); font-size: .98rem; }
@@ -188,7 +196,7 @@
 <body>
 <a class="skip" href="#log" data-t="skip">Skip to the forecast</a>
 <a class="sos" href="tel:800555" aria-label="Found a turtle? Call 800555 for help"><span class="lead" data-t="foundBtn">Found a turtle?</span> <span data-t="call">Call 800555</span></a>
-<button id="lang" type="button">العربية</button>
+<div class="toggles"><button id="theme" type="button"></button><button id="lang" type="button">العربية</button></div>
 
 <header class="hero">
   <svg id="chart" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-labelledby="chart-title"><title id="chart-title" data-t="chartTitle">Sketch chart of the Al Dhafra coast. Each mark is a stretch of coast; tap one for its forecast.</title></svg>
@@ -263,8 +271,8 @@
   <p data-t="data"></p>
 </footer>
 
-<script src="bard.js"></script>
-<script src="app.js"></script>
+<script src="js/bard.js"></script>
+<script src="js/app.js"></script>
 <script>
 Object.assign(T.en, {
   skip: 'Skip to the forecast', chartTitle: 'Sketch chart of the Al Dhafra coast. Each mark is a stretch of coast; tap one for its forecast.',
@@ -276,7 +284,7 @@ Object.assign(T.en, {
   close: 'Close', seaT: 'Sea', windT: 'Wind', turtlesT: 'Tracked turtles',
   from: (d) => `from the ${d}`, dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'],
   offline: (w) => `You're offline. Showing the forecast saved ${w}.`, offlineNone: 'You’re offline and no forecast has been saved yet. The rescue steps and the Call 800555 button still work.',
-  mapWord: { watch: 'Stay alert', high: 'High alert' },
+  mapWord: { watch: 'Stay alert', high: 'High alert' }, toNight: 'Night chart', toDay: 'Day chart',
   on: (d) => `on ${d}`, todayLower: 'today', replayBtn: 'Replay it on the chart',
   installH: 'Keep Bard on your phone', installSub: 'It works like an app: its own icon, full screen, and the last forecast stays readable without signal.',
   installBtn: 'Install Bard', installHow: 'On iPhone: tap Share, then Add to Home Screen. On Android: open the browser menu, then Install app.',
@@ -291,7 +299,7 @@ Object.assign(T.ar, {
   close: 'إغلاق', seaT: 'البحر', windT: 'الرياح', turtlesT: 'سلاحف متتبَّعة',
   from: (d) => `من ${d}`, dirs: ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'],
   offline: (w) => `أنت غير متصل. تُعرض التوقعات المحفوظة ${w}.`, offlineNone: 'أنت غير متصل ولم تُحفظ أي توقعات بعد. خطوات الإنقاذ وزر الاتصال بـ 800555 ما زالت تعمل.',
-  mapWord: { watch: 'ابقَ متيقظًا', high: 'تنبيه مرتفع' },
+  mapWord: { watch: 'ابقَ متيقظًا', high: 'تنبيه مرتفع' }, toNight: 'خريطة ليلية', toDay: 'خريطة نهارية',
   on: (d) => `يوم ${d}`, todayLower: 'اليوم', replayBtn: 'أعد عرضها على الخريطة',
   installH: 'احتفظ بـ«برد» على هاتفك', installSub: 'يعمل مثل التطبيق: أيقونة خاصة، وشاشة كاملة، وتبقى آخر توقعات مقروءة من دون إشارة.',
   installBtn: 'ثبّت «برد»', installHow: 'على آيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: افتح قائمة المتصفح ثم «تثبيت التطبيق».',
@@ -317,7 +325,7 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
   el('circle', { cx: 2, cy: 3, r: 1.1, fill: 'var(--sepia)', opacity: .55 }, pat);
   el('circle', { cx: 7, cy: 7, r: .8, fill: 'var(--sepia)', opacity: .4 }, pat);
   const g = el('g', { class: 'paint', fill: 'none', stroke: 'var(--line)', 'aria-hidden': 'true' });
-  for (let y = 14; y < 1000; y += 9) {
+  for (let y = 14; y < 1000; y += 9) { // engraved sea: broken horizontal hatching
     const dash = Array.from({ length: 6 }, () => Math.round(40 + rnd() * 260) + ' ' + Math.round(6 + rnd() * 40)).join(' ');
     el('line', { x1: 0, y1: y, x2: 1600, y2: y, 'stroke-width': .7, 'stroke-dasharray': dash, opacity: .5 + rnd() * .3 }, g);
   }
@@ -329,7 +337,9 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
   [[52.6, 24.32, 40], [52.31, 24.5, 20], [53.06, 24.62, 10], [53.3, 24.28, 34], [51.98, 24.19, 13], [52.45, 24.95, 8], [53.62, 24.8, 9]].forEach(([lo, la, r]) => {
     const cx = X(lo), cy = Y(la), s0 = seed;
     for (let k = 5; k >= 1; k--) { seed = s0; el('path', { d: blob(cx, cy, r + k * 9), 'stroke-width': .8, opacity: .2 + (5 - k) * .1 }, g); }
-    seed = s0; el('path', { d: blob(cx, cy, r), fill: 'url(#stip)', stroke: 'var(--ink-soft)', 'stroke-width': 1.3 }, g);
+    seed = s0; const shape = blob(cx, cy, r);
+    el('path', { d: shape, fill: 'var(--paper)', stroke: 'none' }, g);
+    el('path', { d: shape, fill: 'url(#stip)', stroke: 'var(--ink-soft)', 'stroke-width': 1.3 }, g);
     seed = s0 + 3;
   });
   const rose = el('g', { transform: 'translate(1430 150)' }, g);
@@ -358,6 +368,18 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
     m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id); } });
   });
 })();
+
+// Theme: follows the device until the reader picks Day or Night; the choice is remembered
+const darkOS = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : darkOS.matches;
+function themeLabel() { const t = T[lang], b = document.getElementById('theme'); b.textContent = isDark() ? t.toDay : t.toNight; b.setAttribute('aria-pressed', isDark()); }
+if (localStorage.getItem('bardTheme')) document.documentElement.dataset.theme = localStorage.getItem('bardTheme');
+document.getElementById('theme').onclick = () => {
+  const next = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next; localStorage.setItem('bardTheme', next);
+  themeLabel();
+};
+darkOS.addEventListener('change', themeLabel);
 
 // Interactive state: which days are shown, which day, which stretch
 const S = { mode: 'week', day: 0, place: null, data: null };
@@ -457,6 +479,7 @@ function offlineNote() {
 }
 addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
 window.bardHook = (data) => {
+  themeLabel();
   if (navigator.onLine && data.forecast) localStorage.setItem('bardSaved', Date.now());
   offlineNote();
   S.data = data;
@@ -475,6 +498,7 @@ $id('install').onclick = async () => { if (!deferred) return; deferred.prompt();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 setLang(lang);
+themeLabel();
 </script>
 </body>
 </html>

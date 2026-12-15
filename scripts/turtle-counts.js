@@ -1,10 +1,10 @@
 // Recompute "tracked turtles within 30 km" for each stretch of coast.
 // Data: Gulf Green Turtle Project 2016-2019 (OBIS-SEAMAP dataset 2069, CC BY 4.0).
 // Download the Darwin Core archive from https://seamap.env.duke.edu/dataset/2069, unzip it, then:
-//   node turtle-counts.js path/to/occurrence.txt
+//   node scripts/turtle-counts.js path/to/occurrence.txt
 const fs = require('fs');
 const file = process.argv[2];
-if (!file) { console.error('usage: node turtle-counts.js occurrence.txt'); process.exit(1); }
+if (!file) { console.error('usage: node scripts/turtle-counts.js occurrence.txt'); process.exit(1); }
 
 const [head, ...lines] = fs.readFileSync(file, 'utf8').trim().split('\n');
 const h = head.split('\t');
