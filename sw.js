@@ -1,6 +1,6 @@
 // Offline support: the page itself comes from cache, forecasts from the network,
 // falling back to the last forecast seen when there is no signal.
-const SHELL = 'bard-shell-v1', DATA = 'bard-data-v1';
+const SHELL = 'bard-shell-v2', DATA = 'bard-data-v1';
 const FILES = ['./', 'index.html', 'bard.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

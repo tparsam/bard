@@ -7,7 +7,7 @@ The look of an antique sea chart on parchment, after the browser game Dérive (d
 - **The chart is the interface.** The front page is the Al Dhafra coast, drawn from real coordinates. Risk lives on the map, not in cards.
 - **Ink on paper.** No cards with drop shadows, no pills, no gradients. Separation comes from hairline rules, like a log book. The one raised object is the pinned note (place card, rescue steps).
 - **Three voices of type.** EB Garamond for reading and titles (italic for dates and captions, small caps for risk levels); La Belle Aurore handwriting for place names and notes in the margin; nothing else. Arabic: Amiri and Aref Ruqaa in the same roles.
-- **Risk is always a word and a colour.** Low (ink blue), Watch (ochre), High (compass red). Never colour alone.
+- **Risk is always a mark, a word and a colour.** ✓ Low alert (ink blue), ! Stay alert (ochre), !! High alert (compass red), ? where there is no data. The marks sit inside the chart circles and on the day ruler so people who cannot read can still use it. Never colour alone.
 - **One authored motion:** the chart is painted in from left to right on load. High-risk marks swell slowly. Sections ink in once as they scroll into view. All of it stops under reduced motion.
 
 ## Tokens

@@ -73,13 +73,14 @@
   .ruler button:first-child { border-inline-start: 0; }
   .ruler button:hover { background: var(--paper-2); }
   .ruler .wd { font-style: italic; font-size: .85rem; color: var(--ink-soft); white-space: nowrap; }
-  .ruler .mk { width: 12px; height: 12px; border-radius: 50%; background: var(--low); opacity: .85; }
-  .ruler button[data-l="watch"] .mk { background: var(--watch); }
-  .ruler button[data-l="high"] .mk { background: var(--high); }
-  .ruler button[data-l="unknown"] .mk { background: transparent; border: 1px solid var(--line); }
+  .ruler .mk { font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--low); letter-spacing: -.08em; }
+  .ruler button[data-l="watch"] .mk { color: var(--watch); }
+  .ruler button[data-l="high"] .mk { color: var(--high); }
+  .ruler button[data-l="unknown"] .mk { color: var(--ink-soft); }
   .ruler button[aria-pressed="true"] { background: var(--paper-2); box-shadow: inset 0 -2px 0 var(--ink); }
   .ruler button[aria-pressed="true"] .wd { color: var(--ink); }
   .hint { font-family: var(--script); color: var(--hand); font-size: 1.1rem; margin: 0; text-align: center; min-height: 1.5em; }
+  .offline { margin: 0; padding: .35rem .9rem; border: 1px solid var(--watch); color: var(--ink); background: var(--paper-2); font-style: italic; text-align: center; }
   .near { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; align-items: baseline; }
   .near-out { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1rem; }
 
@@ -96,10 +97,9 @@
   .card dd { margin: 0; font-variant-numeric: oldstyle-nums tabular-nums; }
   .card .row7 { display: grid; grid-template-columns: repeat(var(--n, 7), 1fr); border-top: 1px solid var(--hair); padding-top: .5rem; }
   .card .row7 span { display: grid; justify-items: center; gap: .15rem; font-size: .78rem; font-style: italic; color: var(--ink-soft); }
-  .card .row7 i { width: 10px; height: 10px; border-radius: 50%; background: var(--low); }
-  .card .row7 i[data-l="watch"] { background: var(--watch); } .card .row7 i[data-l="high"] { background: var(--high); } .card .row7 i[data-l="unknown"] { background: transparent; border: 1px solid var(--line); }
-  .card .row7 b i { display: block; }
-  .card .row7 b { outline: 1px solid var(--ink); outline-offset: 2px; border-radius: 50%; display: block; width: 10px; height: 10px; }
+  .card .row7 i { font-style: normal; font-weight: 700; font-size: 1.1rem; line-height: 1; color: var(--low); letter-spacing: -.08em; }
+  .card .row7 i[data-l="watch"] { color: var(--watch); } .card .row7 i[data-l="high"] { color: var(--high); } .card .row7 i[data-l="unknown"] { color: var(--ink-soft); }
+  .card .row7 b { border-bottom: 2px solid var(--ink); padding: 0 .15rem; }
   [data-l="low"].c { color: var(--low); } [data-l="watch"].c { color: var(--watch); } [data-l="high"].c { color: var(--high); }
 
   .caption { text-align: center; font-style: italic; font-size: .85rem; color: var(--ink-soft); margin: 0; padding: 0 1rem 1rem; }
@@ -117,17 +117,18 @@
   #chart .mk { cursor: pointer; }
   #chart .mk:focus { outline: none; }
   #chart .mk:focus-visible circle.ring, #chart .mk.sel circle.ring { stroke-width: 3.5; opacity: 1; }
-  #chart .mk circle.dot { fill: var(--low); transition: fill .4s var(--ease); }
-  #chart .mk[data-l="watch"] circle.dot { fill: var(--watch); }
-  #chart .mk[data-l="high"] circle.dot { fill: var(--high); }
+  #chart text.sym { font-family: var(--serif); font-weight: 700; stroke: none; fill: var(--low); letter-spacing: -.08em; }
+  #chart .mk[data-l="watch"] text.sym { fill: var(--watch); }
+  #chart .mk[data-l="high"] text.sym { fill: var(--high); }
+  #chart .mk circle.ring { fill: var(--paper) !important; }
   #chart .mk circle.ring { fill: transparent; stroke: var(--low); stroke-width: 1.5; opacity: .7; transition: stroke .4s var(--ease); }
   #chart .mk[data-l="watch"] circle.ring { stroke: var(--watch); }
   #chart .mk[data-l="high"] circle.ring { stroke: var(--high); }
   #chart .mk:hover text, #chart .mk.sel text { text-decoration: underline; }
   #chart text { font-family: var(--script); fill: var(--sepia); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
   #chart tspan.lvl { font-family: var(--serif); font-variant: small-caps; letter-spacing: .06em; fill: var(--ink-soft); }
-  #chart tspan.lvl[data-l="watch"] { fill: var(--watch); font-weight: 600; font-size: 1.25em; }
-  #chart tspan.lvl[data-l="high"] { fill: var(--high); font-weight: 600; font-size: 1.35em; }
+  #chart tspan.lvl[data-l="watch"] { fill: var(--watch); font-weight: 600; font-size: 1.15em; }
+  #chart tspan.lvl[data-l="high"] { fill: var(--high); font-weight: 600; font-size: 1.25em; }
   #chart .mk[data-l="watch"] circle.ring, #chart .mk[data-l="high"] circle.ring { stroke-width: 3; opacity: 1; }
   #chart text.lv { font-family: var(--serif); font-style: italic; fill: var(--ink-soft); }
   @media (prefers-reduced-motion: no-preference) {
@@ -196,6 +197,7 @@
     <p class="hand" data-t="title">Will the cold stun turtles on the Al Dhafra coast this week?</p>
   </div>
   <div class="deck">
+    <p class="offline" id="offline" role="status" hidden></p>
     <div class="ruler" id="ruler" role="group" aria-label="Pick a day"></div>
     <div class="row">
       <div class="modes" role="group" aria-label="Which days to show">
@@ -273,6 +275,8 @@ Object.assign(T.en, {
   nearIs: (p, km) => `Nearest: ${p}, about ${km} km away.`,
   close: 'Close', seaT: 'Sea', windT: 'Wind', turtlesT: 'Tracked turtles',
   from: (d) => `from the ${d}`, dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'],
+  offline: (w) => `You're offline. Showing the forecast saved ${w}.`, offlineNone: 'You’re offline and no forecast has been saved yet. The rescue steps and the Call 800555 button still work.',
+  mapWord: { watch: 'Stay alert', high: 'High alert' },
   on: (d) => `on ${d}`, todayLower: 'today', replayBtn: 'Replay it on the chart',
   installH: 'Keep Bard on your phone', installSub: 'It works like an app: its own icon, full screen, and the last forecast stays readable without signal.',
   installBtn: 'Install Bard', installHow: 'On iPhone: tap Share, then Add to Home Screen. On Android: open the browser menu, then Install app.',
@@ -286,6 +290,8 @@ Object.assign(T.ar, {
   nearIs: (p, km) => `الأقرب: ${p}، على بعد ${km} كم تقريبًا.`,
   close: 'إغلاق', seaT: 'البحر', windT: 'الرياح', turtlesT: 'سلاحف متتبَّعة',
   from: (d) => `من ${d}`, dirs: ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'],
+  offline: (w) => `أنت غير متصل. تُعرض التوقعات المحفوظة ${w}.`, offlineNone: 'أنت غير متصل ولم تُحفظ أي توقعات بعد. خطوات الإنقاذ وزر الاتصال بـ 800555 ما زالت تعمل.',
+  mapWord: { watch: 'ابقَ متيقظًا', high: 'تنبيه مرتفع' },
   on: (d) => `يوم ${d}`, todayLower: 'اليوم', replayBtn: 'أعد عرضها على الخريطة',
   installH: 'احتفظ بـ«برد» على هاتفك', installSub: 'يعمل مثل التطبيق: أيقونة خاصة، وشاشة كاملة، وتبقى آخر توقعات مقروءة من دون إشارة.',
   installBtn: 'ثبّت «برد»', installHow: 'على آيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: افتح قائمة المتصفح ثم «تثبيت التطبيق».',
@@ -336,7 +342,8 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
 
   const LABEL = { sila: [-12, 44, 'end'], yasat: [16, -20, 'start'], dalma: [-18, -18, 'end'], sir_bani_yas: [-20, -20, 'end'], ruwais: [18, 46, 'start'], bu_tinah: [20, -20, 'start'], mirfa: [20, -20, 'start'] };
   // Phones show a cropped chart: keep edge labels inside it
-  if (NARROW) Object.assign(LABEL, { sila: [12, 50, 'start'], dalma: [18, -18, 'start'], bu_tinah: [-20, -20, 'end'], mirfa: [-20, -24, 'end'] });
+  Object.assign(LABEL, { sila: [12, 50, 'start'], dalma: [18, -18, 'start'], mirfa: [-20, -24, 'end'] });
+  if (NARROW) LABEL.bu_tinah = [-20, -20, 'end'];
   svg.__labels = {};
   PLACES.forEach((p) => {
     const m = el('g', { class: 'mk', 'data-place': p.id, tabindex: 0, role: 'button', transform: `translate(${X(p.lon).toFixed(1)} ${Y(p.lat).toFixed(1)})` });
@@ -344,7 +351,7 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
     el('circle', { class: 'hit', r: 34, fill: 'transparent' }, m); // generous tap target
     el('circle', { class: 'swell', r: 16 }, m);
     el('circle', { class: 'ring', r: 16 }, m);
-    el('circle', { class: 'dot', r: 6.5 }, m);
+    el('text', { class: 'sym', 'text-anchor': 'middle', y: 9, 'font-size': 26 }, m); // ✓ ! !! readable without words
     const [lx, ly, anchor] = LABEL[p.id];
     svg.__labels[p.id] = el('text', { x: lx, y: ly, 'font-size': NARROW ? 46 : 30, 'text-anchor': anchor }, m);
     m.addEventListener('click', () => select(p.id));
@@ -354,6 +361,7 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
 
 // Interactive state: which days are shown, which day, which stretch
 const S = { mode: 'week', day: 0, place: null, data: null };
+const SYM = { low: '✓', watch: '!', high: '!!', unknown: '?' };
 const $id = (id) => document.getElementById(id);
 const dirWord = (deg, t) => t.dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
 const dayOf = (p, date) => p.days.find((d) => d.date === date);
@@ -370,20 +378,21 @@ function paint() {
     const worst = src.map((p) => dayOf(p, dt)).filter((d) => d && d.level !== 'unknown').sort((a, b) => b.points - a.points)[0];
     const lvl = worst ? worst.level : 'unknown';
     const label = S.mode === 'week' && i === 0 ? t.today : new Date(dt + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric' });
-    return `<button type="button" data-i="${i}" data-l="${lvl}" aria-pressed="${i === S.day}" aria-label="${label}: ${ll(lvl)}"><span class="wd">${label}</span><span class="mk"></span></button>`;
+    return `<button type="button" data-i="${i}" data-l="${lvl}" aria-pressed="${i === S.day}" aria-label="${label}: ${ll(lvl)}"><span class="wd">${label}</span><span class="mk" aria-hidden="true">${SYM[lvl]}</span></button>`;
   }).join('');
   // Chart: every mark takes its level for the chosen day
   src.forEach((p) => {
     const d = dayOf(p, date), mk = document.querySelector(`.mk[data-place="${p.id}"]`);
     mk.dataset.l = d ? d.level : 'unknown';
+    mk.querySelector('text.sym').textContent = SYM[mk.dataset.l];
     mk.classList.toggle('sel', S.place === p.id);
     mk.setAttribute('aria-label', `${t.places[p.id]}: ${ll(mk.dataset.l)}`);
     mk.querySelector('title').textContent = `${t.places[p.id]}: ${ll(mk.dataset.l)}`;
     const lab = $id('chart').__labels[p.id], lv = mk.dataset.l;
     lab.textContent = t.places[p.id];
-    if (!NARROW || lv === 'watch' || lv === 'high') {
+    if (!NARROW && (lv === 'watch' || lv === 'high')) { // the circle mark already says ✓ Low; phones show marks only
       const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-      ts.setAttribute('class', 'lvl'); ts.setAttribute('data-l', lv); ts.textContent = `  ${ll(lv)}`;
+      ts.setAttribute('class', 'lvl'); ts.setAttribute('data-l', lv); ts.textContent = `  ${t.mapWord[lv]}`;
       lab.appendChild(ts);
     }
   });
@@ -408,7 +417,7 @@ function card() {
       <div><dt>${t.windT}</dt><dd><bdi dir="ltr">${d.wind != null ? Math.round(d.wind) + ' km/h' : '–'}</bdi>${d.dir != null ? ' ' + t.from(dirWord(d.dir, t)) : ''}</dd></div>
       <div><dt>${t.turtlesT}</dt><dd>${p.turtles}</dd></div>
     </dl>
-    <div class="row7" style="--n:${ds.length}">${ds.map((dt, i) => { const x = dayOf(p, dt); const lv = x ? x.level : 'unknown'; return `<span>${i === S.day ? `<b><i data-l="${lv}"></i></b>` : `<i data-l="${lv}"></i>`}${fmtDay(dt).split(' ')[0]}</span>`; }).join('')}</div>`;
+    <div class="row7" style="--n:${ds.length}">${ds.map((dt, i) => { const x = dayOf(p, dt); const lv = x ? x.level : 'unknown'; return `<span>${i === S.day ? `<b><i data-l="${lv}">${SYM[lv]}</i></b>` : `<i data-l="${lv}">${SYM[lv]}</i>`}${fmtDay(dt).split(' ')[0]}</span>`; }).join('')}</div>`;
   c.querySelector('.close').onclick = () => { const id = S.place; S.place = null; paint(); document.querySelector(`.mk[data-place="${id}"]`).focus(); };
 }
 
@@ -438,7 +447,18 @@ $id('near').onclick = () => {
   }, () => { out.textContent = t.nearNo; }, { timeout: 15000 });
 };
 
+// Offline: say plainly that the forecast is the last one saved, and when
+function offlineNote() {
+  const el = $id('offline'), t = T[lang], saved = +localStorage.getItem('bardSaved') || 0;
+  if (navigator.onLine) { el.hidden = true; return; }
+  const when = saved ? new Date(saved).toLocaleString(lang === 'ar' ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  el.textContent = saved ? t.offline(when) : t.offlineNone;
+  el.hidden = false;
+}
+addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
 window.bardHook = (data) => {
+  if (navigator.onLine && data.forecast) localStorage.setItem('bardSaved', Date.now());
+  offlineNote();
   S.data = data;
   paint();
   ['mode-week', 'mode-past'].forEach((id) => { $id(id).disabled = id === 'mode-past' ? !data.past : !data.forecast; });

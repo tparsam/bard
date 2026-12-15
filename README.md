@@ -34,7 +34,7 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
    | Cold water for the Gulf | 21 °C or less | 19 °C or less |
    | Strong wind blowing ashore (from the west round to the north-north-east) | 28 km/h or more | 38 km/h or more |
 
-   **0 to 1 points is Low, 2 to 3 is Watch, 4 or more is High.**
+   **0 to 1 points is ✓ Low alert, 2 to 3 is ! Stay alert, 4 or more is !! High alert.** The marks ✓, ! and !! sit inside every circle on the chart and on the day ruler, so the risk can be read without reading a word.
 3. The chart colours each stretch by its risk. The "where to look first" list ranks the stretches by risk, then by how many tracked turtles live within 30 km, counted from the Gulf Green Turtle Project's satellite tracks (51 turtles, 7,783 positions).
 4. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
 
@@ -63,14 +63,14 @@ Today is 15 December 2026.
 
 What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node turtle-counts.js`).
 
-Tester feedback for Milestone 3 goes in [`proof/user-tests/`](proof/user-tests/), with roles only and no names.
+Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent.
 
 ## How we know the score works
 
 We ran the score over the last two winters of real sea temperature and wind (Open-Meteo archive, December to February):
 
-- **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard scores Bu Tinah and Marawah, where the most tracked turtles live, as **High**: the sea had cooled to 19.6 °C, with wind at 38 km/h from the north. The four days before it are already marked Watch.
-- **It does not cry wolf.** At Bu Tinah, Al Mirfa and Al Sila, "High" comes up on only 1 to 9 days in a whole winter, so when it appears, it is worth acting on.
+- **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard puts Bu Tinah and Marawah, where the most tracked turtles live, on **!! High alert**: the sea had cooled to 19.6 °C, with wind at 38 km/h from the north. The four days before it are already on **! Stay alert**.
+- **It does not cry wolf.** At Bu Tinah, Al Mirfa and Al Sila, "High alert" comes up on only 1 to 9 days in a whole winter, so when it appears, it is worth acting on.
 
 ![The January 2025 replay at night: Bu Tinah and Marawah marked High on 22 January 2025, with the cold spell in the day ruler](docs/january-2025.jpg)
 
