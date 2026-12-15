@@ -1,0 +1,7 @@
+.playwright-cli/
+.DS_Store
+.impeccable/
+# design drafts kept locally, not part of the submission
+v-derive.html
+v-sbs.html
+.vercel

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bard: cold-stun turtle alerts for the Al Dhafra coast</title>
+<meta name="description" content="7-day cold-stun risk for sea turtles on the Al Dhafra coast, where to look first, and what to do if you find one.">
+<meta name="theme-color" content="#efe5cd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b3552" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=La+Belle+Aurore&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+<style>
+  /* Antique sea chart on parchment, after derive-ocean.com */
+  :root {
+    --paper: #efe5cd; --paper-2: #e6d9bb; --ink: #2a221a; --ink-soft: #5b4b3a; --hand: #27486b;
+    --sepia: #7a5532; --line: rgba(60, 44, 28, .55); --hair: rgba(60, 44, 28, .28);
+    --low: #27486b; --watch: #8a5a12; --high: #a32f26;
+    --serif: "EB Garamond", "Iowan Old Style", Georgia, serif; --script: "La Belle Aurore", cursive;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0b3552; --paper-2: #0a2e47; --ink: #f6eedf; --ink-soft: #c9d6d6; --hand: #bcd6e6;
+      --sepia: #d9b98a; --line: rgba(238, 246, 244, .45); --hair: rgba(238, 246, 244, .22);
+      --low: #bcd6e6; --watch: #e8c07a; --high: #ff9a8c;
+    }
+  }
+  html:lang(ar) { --serif: "Amiri", "EB Garamond", serif; --script: "Aref Ruqaa", "Amiri", serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--hand); color: var(--paper); }
+  body {
+    margin: 0; color: var(--ink); font: 400 1.1rem/1.55 var(--serif);
+    background:
+      radial-gradient(120% 90% at 50% 35%, transparent 55%, rgba(80, 55, 25, .16) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      var(--paper);
+  }
+  .skip { position: absolute; left: .5rem; top: -5rem; background: var(--ink); color: var(--paper); padding: .5rem 1rem; }
+  .skip:focus { top: .5rem; z-index: 3; }
+  :focus-visible { outline: 2px solid var(--hand); outline-offset: 3px; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  button { font: inherit; color: inherit; }
+  .link { background: none; border: 0; border-bottom: 1px solid var(--line); padding: .3rem 0; cursor: pointer; min-height: 44px; font-style: italic; }
+  .link:hover { border-bottom-color: var(--ink); }
+  .link:active { transform: translateY(1px); }
+
+  /* Hero: the chart */
+  .hero { position: relative; min-height: 100dvh; overflow: hidden; display: grid; align-content: start; }
+  #chart { width: 100%; height: auto; display: block; }
+  .title { text-align: center; padding: 1.5rem 1.25rem 0; position: relative; z-index: 1; pointer-events: none; }
+  .title > * { pointer-events: auto; }
+  .title h1 { font-weight: 400; font-size: clamp(4.5rem, 10.5vw, 8.5rem); line-height: .95; letter-spacing: -0.01em; margin: 0; }
+  .title .hand { font-family: var(--script); color: var(--hand); font-size: clamp(1.15rem, 2.2vw, 1.55rem); margin: .6rem auto 0; max-width: 34ch; line-height: 1.35; }
+  #lang { position: absolute; top: .75rem; inset-inline-end: 1.25rem; z-index: 2; font: italic 1.05rem var(--serif); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; min-height: 44px; }
+
+  /* Controls over the empty land at the foot of the chart */
+  .deck { position: relative; z-index: 1; padding: 1rem 1.25rem 1.5rem; display: grid; gap: .9rem; justify-items: center; }
+  .row { display: flex; flex-wrap: wrap; gap: .25rem 2.5rem; justify-content: center; align-items: center; }
+  .modes { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .modes button { background: none; border: 0; font-size: 1.15rem; padding: .25rem .1rem; min-height: 44px; cursor: pointer; border-bottom: 1px solid transparent; color: var(--ink-soft); }
+  .modes button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .ruler { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(4.4rem, 1fr); max-width: 100%; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 82%, transparent); }
+  .ruler::-webkit-scrollbar { display: none; }
+  .ruler button { background: none; border: 0; border-inline-start: 1px solid var(--hair); padding: .45rem .5rem .55rem; min-height: 64px; cursor: pointer; display: grid; justify-items: center; gap: .1rem; transition: background-color .25s var(--ease); }
+  .ruler button:first-child { border-inline-start: 0; }
+  .ruler button:hover { background: var(--paper-2); }
+  .ruler .wd { font-style: italic; font-size: .85rem; color: var(--ink-soft); white-space: nowrap; }
+  .ruler .mk { width: 12px; height: 12px; border-radius: 50%; background: var(--low); opacity: .85; }
+  .ruler button[data-l="watch"] .mk { background: var(--watch); }
+  .ruler button[data-l="high"] .mk { background: var(--high); }
+  .ruler button[data-l="unknown"] .mk { background: transparent; border: 1px solid var(--line); }
+  .ruler button[aria-pressed="true"] { background: var(--paper-2); box-shadow: inset 0 -2px 0 var(--ink); }
+  .ruler button[aria-pressed="true"] .wd { color: var(--ink); }
+  .hint { font-family: var(--script); color: var(--hand); font-size: 1.1rem; margin: 0; text-align: center; min-height: 1.5em; }
+  .near { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; align-items: baseline; }
+  .near-out { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1rem; }
+
+  /* The log card for one stretch */
+  .card { width: min(560px, calc(100% - 2.5rem)); margin: 0 auto 1.25rem; z-index: 1; background: var(--paper-2); border: 1px solid var(--line); padding: 1.1rem 1.3rem 1rem; box-shadow: 0 3px 6px -3px rgba(60, 40, 15, .35); position: relative; }
+  .card[hidden] { display: none; }
+  .card h3 { font-family: var(--script); font-weight: 400; color: var(--sepia); font-size: 1.7rem; margin: 0 2.5rem .1rem 0; line-height: 1.25; }
+  html[dir="rtl"] .card h3 { margin: 0 0 .1rem 2.5rem; }
+  .card .close { position: absolute; top: .35rem; inset-inline-end: .5rem; background: none; border: 0; font-size: 1.6rem; line-height: 1; min-width: 44px; min-height: 44px; cursor: pointer; color: var(--ink-soft); }
+  .card .verdict { font-variant: small-caps; letter-spacing: .04em; font-weight: 500; font-size: 1.2rem; margin: 0; }
+  .card .why { font-style: italic; color: var(--ink-soft); margin: .1rem 0 .6rem; }
+  .card dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem 1rem; margin: 0 0 .7rem; }
+  .card dt { font-style: italic; font-size: .85rem; color: var(--ink-soft); }
+  .card dd { margin: 0; font-variant-numeric: oldstyle-nums tabular-nums; }
+  .card .row7 { display: grid; grid-template-columns: repeat(var(--n, 7), 1fr); border-top: 1px solid var(--hair); padding-top: .5rem; }
+  .card .row7 span { display: grid; justify-items: center; gap: .15rem; font-size: .78rem; font-style: italic; color: var(--ink-soft); }
+  .card .row7 i { width: 10px; height: 10px; border-radius: 50%; background: var(--low); }
+  .card .row7 i[data-l="watch"] { background: var(--watch); } .card .row7 i[data-l="high"] { background: var(--high); } .card .row7 i[data-l="unknown"] { background: transparent; border: 1px solid var(--line); }
+  .card .row7 b i { display: block; }
+  .card .row7 b { outline: 1px solid var(--ink); outline-offset: 2px; border-radius: 50%; display: block; width: 10px; height: 10px; }
+  [data-l="low"].c { color: var(--low); } [data-l="watch"].c { color: var(--watch); } [data-l="high"].c { color: var(--high); }
+
+  .caption { text-align: center; font-style: italic; font-size: .85rem; color: var(--ink-soft); margin: 0; padding: 0 1rem 1rem; }
+  @media (min-width: 900px) {
+    .hero { display: block; }
+    #chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .title { padding-top: 5vh; }
+    .deck { position: absolute; left: 0; right: 0; bottom: 2rem; padding-bottom: 0; gap: .5rem; }
+    .card { position: absolute; top: 5.5rem; inset-inline-start: 2rem; width: min(400px, 29vw); margin: 0; }
+    .caption { position: absolute; bottom: .6rem; left: 0; right: 0; padding: 0; z-index: 1; }
+  }
+  @media (max-width: 899px) { .hero { min-height: auto; } #lang { background: var(--paper); padding: 0 .6rem; } }
+
+  /* Chart marks */
+  #chart .mk { cursor: pointer; }
+  #chart .mk:focus { outline: none; }
+  #chart .mk:focus-visible circle.ring, #chart .mk.sel circle.ring { stroke-width: 3.5; opacity: 1; }
+  #chart .mk circle.dot { fill: var(--low); transition: fill .4s var(--ease); }
+  #chart .mk[data-l="watch"] circle.dot { fill: var(--watch); }
+  #chart .mk[data-l="high"] circle.dot { fill: var(--high); }
+  #chart .mk circle.ring { fill: transparent; stroke: var(--low); stroke-width: 1.5; opacity: .7; transition: stroke .4s var(--ease); }
+  #chart .mk[data-l="watch"] circle.ring { stroke: var(--watch); }
+  #chart .mk[data-l="high"] circle.ring { stroke: var(--high); }
+  #chart .mk:hover text, #chart .mk.sel text { text-decoration: underline; }
+  #chart text { font-family: var(--script); fill: var(--sepia); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
+  #chart tspan.lvl { font-family: var(--serif); font-variant: small-caps; letter-spacing: .06em; fill: var(--ink-soft); }
+  #chart tspan.lvl[data-l="watch"] { fill: var(--watch); font-weight: 600; font-size: 1.25em; }
+  #chart tspan.lvl[data-l="high"] { fill: var(--high); font-weight: 600; font-size: 1.35em; }
+  #chart .mk[data-l="watch"] circle.ring, #chart .mk[data-l="high"] circle.ring { stroke-width: 3; opacity: 1; }
+  #chart text.lv { font-family: var(--serif); font-style: italic; fill: var(--ink-soft); }
+  @media (prefers-reduced-motion: no-preference) {
+    #chart .paint { animation: paint 2.4s var(--ease) both; }
+    @keyframes paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    #chart .mk[data-l="high"] circle.swell { animation: swell 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes swell { from { transform: scale(.6); opacity: .9; } to { transform: scale(2); opacity: 0; } }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .card:not([hidden]) { animation: note .45s var(--ease); }
+    @keyframes note { from { opacity: 0; transform: translateY(8px) rotate(-.4deg); } }
+  }
+  #chart circle.swell { fill: none; stroke: var(--high); stroke-width: 1.2; opacity: 0; }
+
+  /* The log book */
+  main.log { max-width: 900px; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+  h2 { font-weight: 400; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin: 3.5rem 0 .3rem; letter-spacing: -0.01em; }
+  section:first-child h2 { margin-top: 0; }
+  .note-hand { font-family: var(--script); color: var(--hand); font-size: 1.2rem; margin: 0 0 1.25rem; max-width: 52ch; }
+  .lede { font-size: 1.25rem; max-width: 56ch; margin: 0 0 1rem; }
+  .week { display: grid; border-top: 1px solid var(--line); }
+  .day { display: grid; grid-template-columns: 9.5rem 6rem 1fr; gap: 1rem; align-items: baseline; padding: .7rem .25rem; border-bottom: 1px solid var(--hair); }
+  .day .d { font-style: italic; color: var(--ink-soft); }
+  .day b { font-weight: 500; font-variant: small-caps; letter-spacing: .04em; font-size: 1.15rem; }
+  .day[data-l="low"] b { color: var(--low); } .day[data-l="watch"] b { color: var(--watch); } .day[data-l="high"] b { color: var(--high); }
+  .day .t { font-variant-numeric: oldstyle-nums tabular-nums; }
+  @media (max-width: 560px) { .day { grid-template-columns: 1fr auto; } .day .t { grid-column: 1 / -1; font-size: .98rem; } }
+  .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: start; }
+  @media (max-width: 820px) { .split { grid-template-columns: 1fr; gap: 0; } }
+  ol.places { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+  .place { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr auto; gap: .1rem .75rem; padding: .65rem 0; border-bottom: 1px solid var(--hair); }
+  .place::before { content: counter(p, lower-roman) "."; font-style: italic; color: var(--ink-soft); grid-row: span 2; }
+  .place .n { font-family: var(--script); color: var(--sepia); font-size: 1.3rem; line-height: 1.3; }
+  .place .lv { font-variant: small-caps; letter-spacing: .04em; font-weight: 500; }
+  .lv[data-l="low"] { color: var(--low); } .lv[data-l="watch"] { color: var(--watch); } .lv[data-l="high"] { color: var(--high); }
+  .place .why { grid-column: 2 / -1; font-style: italic; color: var(--ink-soft); font-size: .98rem; }
+  .found { margin-top: 3.5rem; padding: 1.6rem 1.6rem 1.3rem; background: var(--paper-2); border: 1px solid var(--line); box-shadow: 0 3px 6px -3px rgba(60, 40, 15, .35); transform: rotate(-.6deg); scroll-margin-top: 1rem; }
+  .found h2 { margin-top: 0; font-size: 2rem; }
+  .found ol { padding-inline-start: 1.3rem; margin: .5rem 0 1.2rem; display: grid; gap: .35rem; }
+  .call { display: inline-block; font-size: 1.5rem; text-decoration: none; border-bottom: 2px solid var(--high); color: var(--high); padding: .1rem 0; }
+  .call:hover { border-bottom-width: 3px; }
+  .loc { font-family: var(--script); color: var(--hand); font-size: 1.15rem; margin: .4rem 0 0; min-height: 1.5em; }
+  .install { margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .install p { margin: .3rem 0; }
+  .msg { font-style: italic; color: var(--ink-soft); padding: .8rem 0; }
+  .err { color: var(--high); }
+  .msg button { background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; }
+  footer { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; font-style: italic; font-size: .92rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  .skeleton { height: 3rem; border-bottom: 1px solid var(--hair); }
+  .sos { position: fixed; z-index: 3; bottom: max(1rem, env(safe-area-inset-bottom)); inset-inline-end: 1rem; display: flex; align-items: center; gap: .6rem; min-height: 56px; padding: .6rem 1.4rem; background: var(--high); color: var(--paper); text-decoration: none; font: 500 1.25rem/1.2 var(--serif); box-shadow: 0 4px 10px -4px rgba(40, 20, 10, .5); }
+  .sos .lead { font-style: italic; font-weight: 400; font-size: 1rem; opacity: .92; }
+  .sos:hover { filter: brightness(1.08); }
+  .sos:active { transform: translateY(1px); }
+  @media (max-width: 899px) { .sos { left: 1rem; right: 1rem; justify-content: center; } body { padding-bottom: 5.5rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#log" data-t="skip">Skip to the forecast</a>
+<a class="sos" href="tel:800555" aria-label="Found a turtle? Call 800555 for help"><span class="lead" data-t="foundBtn">Found a turtle?</span> <span data-t="call">Call 800555</span></a>
+<button id="lang" type="button">العربية</button>
+
+<header class="hero">
+  <svg id="chart" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="group" aria-labelledby="chart-title"><title id="chart-title" data-t="chartTitle">Sketch chart of the Al Dhafra coast. Each mark is a stretch of coast; tap one for its forecast.</title></svg>
+  <div class="title">
+    <h1 data-t="brand">Bard</h1>
+    <p class="hand" data-t="title">Will the cold stun turtles on the Al Dhafra coast this week?</p>
+  </div>
+  <div class="deck">
+    <div class="ruler" id="ruler" role="group" aria-label="Pick a day"></div>
+    <div class="row">
+      <div class="modes" role="group" aria-label="Which days to show">
+        <button type="button" id="mode-week" aria-pressed="true" data-t="modeWeek">This week</button>
+        <button type="button" id="mode-past" aria-pressed="false" data-t="modePast">The January 2025 cold spell</button>
+      </div>
+      <span class="near">
+        <button type="button" class="link" id="near" data-t="nearBtn">Which stretch is nearest me?</button>
+        <a class="link" href="#found" data-t="foundBtn">Found a turtle?</a>
+      </span>
+    </div>
+    <p class="hint"><span id="hint" data-t="hint">Tap a place on the chart, or pick a day.</span> <span class="near-out" id="near-out" aria-live="polite"></span></p>
+  </div>
+  <article class="card" id="card" hidden aria-live="polite"></article>
+  <p class="caption" id="caption" data-t="painting">The sea is being painted… A sketch chart, not for navigation.</p>
+</header>
+
+<main class="log" id="log">
+  <section class="reveal" aria-labelledby="h-week">
+    <h2 id="h-week" data-t="weekH">This week, worst stretch of coast each day</h2>
+    <p class="note-hand" data-t="weekSub">Risk rises when the sea cools fast, the water is cold for the Gulf, and strong wind blows toward the shore.</p>
+    <div id="week" class="week" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <div class="split">
+    <section class="reveal" aria-labelledby="h-places">
+      <h2 id="h-places" data-t="placesH">Where to look first today</h2>
+      <p class="note-hand" data-t="placesSub">Highest risk first, then where the most tracked turtles live.</p>
+      <ol id="places" class="places" aria-live="polite"><li class="skeleton"></li></ol>
+    </section>
+
+    <section id="found" class="found reveal" aria-labelledby="h-found" tabindex="-1">
+      <h2 id="h-found" data-t="foundH">Found a weak or stranded turtle?</h2>
+      <ol>
+        <li data-t="s1">Keep your distance. Handling it can make injuries worse.</li>
+        <li data-t="s2">Do not pull off barnacles.</li>
+        <li data-t="s3">Call 800555 (Abu Dhabi Government) and say exactly where you are.</li>
+        <li data-t="s4">Stay nearby and follow their instructions until the rescue team arrives.</li>
+      </ol>
+      <a class="call" href="tel:800555" data-t="call">Call 800555</a><br>
+      <button id="where" class="link" type="button" data-t="whereBtn">Show my location to read out</button>
+      <p class="loc" id="loc" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="reveal" aria-labelledby="h-past">
+    <h2 id="h-past" data-t="pastH">Test it on a real cold spell: January 2025</h2>
+    <p class="lede" data-t="pastSub">Around 20 to 22 January 2025, high winds and cold water washed turtles ashore on UAE beaches (Khaleej Times, 22 Jan 2025). This is what Bard would have shown for the Al Dhafra coast.</p>
+    <p><button type="button" class="link" id="replay" data-t="replayBtn">Replay it on the chart</button></p>
+    <div id="past" class="week" aria-live="polite"><div class="skeleton"></div></div>
+  </section>
+
+  <section class="install reveal" aria-labelledby="h-install">
+    <h2 id="h-install" data-t="installH">Keep Bard on your phone</h2>
+    <p data-t="installSub">It works like an app: its own icon, full screen, and the last forecast stays readable without signal.</p>
+    <p><button type="button" class="link" id="install" hidden data-t="installBtn">Install Bard</button></p>
+    <p class="note-hand" id="install-how" data-t="installHow">On iPhone: tap Share, then Add to Home Screen. On Android: open the browser menu, then Install app.</p>
+  </section>
+</main>
+
+<footer>
+  <p data-t="how"></p>
+  <p data-t="data"></p>
+</footer>
+
+<script src="bard.js"></script>
+<script src="app.js"></script>
+<script>
+Object.assign(T.en, {
+  skip: 'Skip to the forecast', chartTitle: 'Sketch chart of the Al Dhafra coast. Each mark is a stretch of coast; tap one for its forecast.',
+  painting: 'The sea is being painted… A sketch chart, not for navigation.', painted: 'A sketch chart of the Al Dhafra coast, not for navigation.',
+  sea: 'Arabian Gulf', modeWeek: 'This week', modePast: 'The January 2025 cold spell',
+  hint: 'Tap a place on the chart, or pick a day.', nearBtn: 'Which stretch is nearest me?',
+  nearWait: 'Finding you…', nearNo: 'Location is off, so pick a place on the chart instead.',
+  nearIs: (p, km) => `Nearest: ${p}, about ${km} km away.`,
+  close: 'Close', seaT: 'Sea', windT: 'Wind', turtlesT: 'Tracked turtles',
+  from: (d) => `from the ${d}`, dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'],
+  on: (d) => `on ${d}`, todayLower: 'today', replayBtn: 'Replay it on the chart',
+  installH: 'Keep Bard on your phone', installSub: 'It works like an app: its own icon, full screen, and the last forecast stays readable without signal.',
+  installBtn: 'Install Bard', installHow: 'On iPhone: tap Share, then Add to Home Screen. On Android: open the browser menu, then Install app.',
+});
+Object.assign(T.ar, {
+  skip: 'انتقل إلى التوقعات', chartTitle: 'خريطة تقريبية لساحل الظفرة. كل علامة جزء من الساحل؛ اضغط عليها لترى توقعاته.',
+  painting: 'البحر قيد الرسم… خريطة تقريبية، لا تصلح للملاحة.', painted: 'خريطة تقريبية لساحل الظفرة، لا تصلح للملاحة.',
+  sea: 'الخليج العربي', modeWeek: 'هذا الأسبوع', modePast: 'موجة برد يناير 2025',
+  hint: 'اضغط على مكان في الخريطة، أو اختر يومًا.', nearBtn: 'ما أقرب جزء من الساحل إليّ؟',
+  nearWait: 'جارٍ تحديد موقعك…', nearNo: 'خدمة الموقع مغلقة، فاختر مكانًا من الخريطة بدلًا من ذلك.',
+  nearIs: (p, km) => `الأقرب: ${p}، على بعد ${km} كم تقريبًا.`,
+  close: 'إغلاق', seaT: 'البحر', windT: 'الرياح', turtlesT: 'سلاحف متتبَّعة',
+  from: (d) => `من ${d}`, dirs: ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'],
+  on: (d) => `يوم ${d}`, todayLower: 'اليوم', replayBtn: 'أعد عرضها على الخريطة',
+  installH: 'احتفظ بـ«برد» على هاتفك', installSub: 'يعمل مثل التطبيق: أيقونة خاصة، وشاشة كاملة، وتبقى آخر توقعات مقروءة من دون إشارة.',
+  installBtn: 'ثبّت «برد»', installHow: 'على آيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: افتح قائمة المتصفح ثم «تثبيت التطبيق».',
+});
+
+// Sketch chart of the Al Dhafra coast, drawn from real coordinates (approximate coastline)
+const NARROW = matchMedia('(max-width: 899px)').matches;
+(function drawChart() {
+  const svg = document.getElementById('chart'), NS = 'http://www.w3.org/2000/svg';
+  if (NARROW) svg.setAttribute('viewBox', '170 300 1430 560'); // phones: zoom to the coast
+  const X = (lon) => ((lon - 51.45) / 2.5) * 1600, Y = (lat) => ((25.25 - lat) / 1.5) * 1000;
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const blob = (cx, cy, r, k = 0.22, n = 28) => {
+    const ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+    return 'M' + Array.from({ length: n }, (_, i) => {
+      const a = (i / n) * Math.PI * 2, rr = r * (1 + k * Math.sin(3 * a + ph[0]) * .6 + k * Math.sin(5 * a + ph[1]) * .3 + k * Math.sin(2 * a + ph[2]) * .4);
+      return `${(cx + Math.cos(a) * rr * 1.35).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`;
+    }).join('L') + 'Z';
+  };
+  const defs = el('defs', {});
+  const pat = el('pattern', { id: 'stip', width: 9, height: 9, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: 2, cy: 3, r: 1.1, fill: 'var(--sepia)', opacity: .55 }, pat);
+  el('circle', { cx: 7, cy: 7, r: .8, fill: 'var(--sepia)', opacity: .4 }, pat);
+  const g = el('g', { class: 'paint', fill: 'none', stroke: 'var(--line)', 'aria-hidden': 'true' });
+  for (let y = 14; y < 1000; y += 9) {
+    const dash = Array.from({ length: 6 }, () => Math.round(40 + rnd() * 260) + ' ' + Math.round(6 + rnd() * 40)).join(' ');
+    el('line', { x1: 0, y1: y, x2: 1600, y2: y, 'stroke-width': .7, 'stroke-dasharray': dash, opacity: .5 + rnd() * .3 }, g);
+  }
+  const coast = [[51.2, 24.02], [51.58, 24.03], [51.75, 24.06], [52.0, 24.08], [52.35, 24.1], [52.56, 24.11], [52.58, 24.17], [52.62, 24.195], [52.66, 24.17], [52.68, 24.11], [52.95, 24.09], [53.25, 24.08], [53.44, 24.12], [53.7, 24.16], [54.0, 24.26], [54.25, 24.38], [54.4, 24.45]];
+  const land = 'M' + coast.map(([lo, la]) => `${X(lo).toFixed(1)},${Y(la).toFixed(1)}`).join('L') + 'L1600,1000L0,1000Z';
+  for (let i = 4; i >= 1; i--) el('path', { d: land, transform: `translate(0 ${-i * 9})`, 'stroke-width': .9, opacity: .25 + (4 - i) * .1 }, g);
+  el('path', { d: land, fill: 'var(--paper)', stroke: 'none' }, g);
+  el('path', { d: land, fill: 'url(#stip)', stroke: 'var(--ink-soft)', 'stroke-width': 1.6 }, g);
+  [[52.6, 24.32, 40], [52.31, 24.5, 20], [53.06, 24.62, 10], [53.3, 24.28, 34], [51.98, 24.19, 13], [52.45, 24.95, 8], [53.62, 24.8, 9]].forEach(([lo, la, r]) => {
+    const cx = X(lo), cy = Y(la), s0 = seed;
+    for (let k = 5; k >= 1; k--) { seed = s0; el('path', { d: blob(cx, cy, r + k * 9), 'stroke-width': .8, opacity: .2 + (5 - k) * .1 }, g); }
+    seed = s0; el('path', { d: blob(cx, cy, r), fill: 'url(#stip)', stroke: 'var(--ink-soft)', 'stroke-width': 1.3 }, g);
+    seed = s0 + 3;
+  });
+  const rose = el('g', { transform: 'translate(1430 150)' }, g);
+  for (let i = 0; i < 32; i++) { const a = (i / 32) * Math.PI * 2; el('line', { x1: 0, y1: 0, x2: Math.cos(a) * (i % 4 ? 95 : 170), y2: Math.sin(a) * (i % 4 ? 95 : 170), 'stroke-width': .6 }, rose); }
+  [34, 60, 66].forEach((r) => el('circle', { r, 'stroke-width': .8 }, rose));
+  el('path', { d: 'M0,-58L7,0L0,58L-7,0Z', fill: 'var(--high)', stroke: 'none', opacity: .85 }, rose);
+  el('path', { d: 'M-58,0L0,6L58,0L0,-6Z', fill: 'var(--ink-soft)', stroke: 'none', opacity: .7 }, rose);
+  [[-1, .55], [-1, .2], [-.4, 1]].forEach(([dx, dy]) => el('line', { x1: 1430, y1: 150, x2: 1430 + dx * 1600, y2: 150 + dy * 1600, 'stroke-width': .6, opacity: .6 }, g));
+  svg.__sea = el('text', { x: 70, y: 470, 'font-size': 34, opacity: .7, 'font-style': 'italic', class: 'lv' }, g);
+
+  const LABEL = { sila: [-12, 44, 'end'], yasat: [16, -20, 'start'], dalma: [-18, -18, 'end'], sir_bani_yas: [-20, -20, 'end'], ruwais: [18, 46, 'start'], bu_tinah: [20, -20, 'start'], mirfa: [20, -20, 'start'] };
+  // Phones show a cropped chart: keep edge labels inside it
+  if (NARROW) Object.assign(LABEL, { sila: [12, 50, 'start'], dalma: [18, -18, 'start'], bu_tinah: [-20, -20, 'end'], mirfa: [-20, -24, 'end'] });
+  svg.__labels = {};
+  PLACES.forEach((p) => {
+    const m = el('g', { class: 'mk', 'data-place': p.id, tabindex: 0, role: 'button', transform: `translate(${X(p.lon).toFixed(1)} ${Y(p.lat).toFixed(1)})` });
+    el('title', {}, m);
+    el('circle', { class: 'hit', r: 34, fill: 'transparent' }, m); // generous tap target
+    el('circle', { class: 'swell', r: 16 }, m);
+    el('circle', { class: 'ring', r: 16 }, m);
+    el('circle', { class: 'dot', r: 6.5 }, m);
+    const [lx, ly, anchor] = LABEL[p.id];
+    svg.__labels[p.id] = el('text', { x: lx, y: ly, 'font-size': NARROW ? 46 : 30, 'text-anchor': anchor }, m);
+    m.addEventListener('click', () => select(p.id));
+    m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id); } });
+  });
+})();
+
+// Interactive state: which days are shown, which day, which stretch
+const S = { mode: 'week', day: 0, place: null, data: null };
+const $id = (id) => document.getElementById(id);
+const dirWord = (deg, t) => t.dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+const dayOf = (p, date) => p.days.find((d) => d.date === date);
+const dates = () => !S.data ? [] : S.mode === 'week' ? S.data.weekDates : Array.from({ length: 11 }, (_, i) => `2025-01-${String(15 + i).padStart(2, '0')}`);
+const source = () => S.data && (S.mode === 'week' ? S.data.forecast : S.data.past);
+
+function paint() {
+  if (!S.data) return;
+  const { t, ll, fmtDay } = S.data, src = source(), ds = dates();
+  if (!src) return;
+  const date = ds[S.day];
+  // Ruler: one stop per day, marked by the worst stretch that day
+  $id('ruler').innerHTML = ds.map((dt, i) => {
+    const worst = src.map((p) => dayOf(p, dt)).filter((d) => d && d.level !== 'unknown').sort((a, b) => b.points - a.points)[0];
+    const lvl = worst ? worst.level : 'unknown';
+    const label = S.mode === 'week' && i === 0 ? t.today : new Date(dt + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric' });
+    return `<button type="button" data-i="${i}" data-l="${lvl}" aria-pressed="${i === S.day}" aria-label="${label}: ${ll(lvl)}"><span class="wd">${label}</span><span class="mk"></span></button>`;
+  }).join('');
+  // Chart: every mark takes its level for the chosen day
+  src.forEach((p) => {
+    const d = dayOf(p, date), mk = document.querySelector(`.mk[data-place="${p.id}"]`);
+    mk.dataset.l = d ? d.level : 'unknown';
+    mk.classList.toggle('sel', S.place === p.id);
+    mk.setAttribute('aria-label', `${t.places[p.id]}: ${ll(mk.dataset.l)}`);
+    mk.querySelector('title').textContent = `${t.places[p.id]}: ${ll(mk.dataset.l)}`;
+    const lab = $id('chart').__labels[p.id], lv = mk.dataset.l;
+    lab.textContent = t.places[p.id];
+    if (!NARROW || lv === 'watch' || lv === 'high') {
+      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('class', 'lvl'); ts.setAttribute('data-l', lv); ts.textContent = `  ${ll(lv)}`;
+      lab.appendChild(ts);
+    }
+  });
+  $id('chart').__sea.textContent = t.sea;
+  $id('caption').textContent = t.painted;
+  card();
+}
+
+function card() {
+  const c = $id('card');
+  if (!S.place || !S.data) { c.hidden = true; $id('hint').hidden = false; return; }
+  const { t, ll, fmtDay, reasons } = S.data, ds = dates(), p = source().find((x) => x.id === S.place), d = dayOf(p, ds[S.day]);
+  $id('hint').hidden = true;
+  c.hidden = false;
+  c.innerHTML = `
+    <button type="button" class="close" aria-label="${t.close}">×</button>
+    <h3>${t.places[p.id]}</h3>
+    <p class="verdict c" data-l="${d.level}">${ll(d.level)} <span style="font-variant:normal;font-style:italic;font-weight:400">${S.mode === 'week' && S.day === 0 ? t.todayLower : t.on(fmtDay(d.date))}</span></p>
+    <p class="why">${reasons(d)}.</p>
+    <dl>
+      <div><dt>${t.seaT}</dt><dd><bdi dir="ltr">${d.sst != null ? d.sst.toFixed(1) + ' °C' : '–'}</bdi></dd></div>
+      <div><dt>${t.windT}</dt><dd><bdi dir="ltr">${d.wind != null ? Math.round(d.wind) + ' km/h' : '–'}</bdi>${d.dir != null ? ' ' + t.from(dirWord(d.dir, t)) : ''}</dd></div>
+      <div><dt>${t.turtlesT}</dt><dd>${p.turtles}</dd></div>
+    </dl>
+    <div class="row7" style="--n:${ds.length}">${ds.map((dt, i) => { const x = dayOf(p, dt); const lv = x ? x.level : 'unknown'; return `<span>${i === S.day ? `<b><i data-l="${lv}"></i></b>` : `<i data-l="${lv}"></i>`}${fmtDay(dt).split(' ')[0]}</span>`; }).join('')}</div>`;
+  c.querySelector('.close').onclick = () => { const id = S.place; S.place = null; paint(); document.querySelector(`.mk[data-place="${id}"]`).focus(); };
+}
+
+function select(id) { S.place = S.place === id ? null : id; paint(); }
+function setMode(m) {
+  S.mode = m; S.day = m === 'past' ? 7 : 0; // 22 Jan 2025 in the replay
+  $id('mode-week').setAttribute('aria-pressed', m === 'week'); $id('mode-past').setAttribute('aria-pressed', m === 'past');
+  paint();
+}
+$id('ruler').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.day = +b.dataset.i; paint(); $id('ruler').querySelector(`[data-i="${S.day}"]`).focus(); } });
+$id('mode-week').onclick = () => setMode('week');
+$id('mode-past').onclick = () => setMode('past');
+$id('replay').onclick = () => { setMode('past'); S.place = 'bu_tinah'; paint(); $id('chart').scrollIntoView({ behavior: 'smooth' }); };
+
+// Nearest stretch to the user (shown on screen only, never sent anywhere)
+$id('near').onclick = () => {
+  const out = $id('near-out'), t = T[lang];
+  if (!navigator.geolocation) { out.textContent = t.nearNo; return; }
+  out.textContent = t.nearWait;
+  navigator.geolocation.getCurrentPosition((pos) => {
+    const { latitude: la, longitude: lo } = pos.coords, r = Math.PI / 180;
+    const km = (p) => 6371 * Math.hypot((p.lon - lo) * r * Math.cos(((p.lat + la) / 2) * r), (p.lat - la) * r);
+    const best = PLACES.reduce((a, b) => (km(a) <= km(b) ? a : b));
+    out.textContent = t.nearIs(t.places[best.id], Math.round(km(best)));
+    if (S.mode !== 'week') setMode('week');
+    S.place = best.id; paint();
+  }, () => { out.textContent = t.nearNo; }, { timeout: 15000 });
+};
+
+window.bardHook = (data) => {
+  S.data = data;
+  paint();
+  ['mode-week', 'mode-past'].forEach((id) => { $id(id).disabled = id === 'mode-past' ? !data.past : !data.forecast; });
+};
+
+// Sections ink in as they scroll into view
+const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+// Install as an app
+let deferred = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $id('install').hidden = false; });
+$id('install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $id('install').hidden = true; };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+setLang(lang);
+</script>
+</body>
+</html>

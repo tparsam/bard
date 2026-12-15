@@ -1,0 +1,37 @@
+# Bard design
+
+The look of an antique sea chart on parchment, after the browser game Dérive (derive-ocean.com). Inspiration only: no assets copied.
+
+## Rules
+
+- **The chart is the interface.** The front page is the Al Dhafra coast, drawn from real coordinates. Risk lives on the map, not in cards.
+- **Ink on paper.** No cards with drop shadows, no pills, no gradients. Separation comes from hairline rules, like a log book. The one raised object is the pinned note (place card, rescue steps).
+- **Three voices of type.** EB Garamond for reading and titles (italic for dates and captions, small caps for risk levels); La Belle Aurore handwriting for place names and notes in the margin; nothing else. Arabic: Amiri and Aref Ruqaa in the same roles.
+- **Risk is always a word and a colour.** Low (ink blue), Watch (ochre), High (compass red). Never colour alone.
+- **One authored motion:** the chart is painted in from left to right on load. High-risk marks swell slowly. Sections ink in once as they scroll into view. All of it stops under reduced motion.
+
+## Tokens
+
+| Token | Light (parchment) | Dark (night chart) |
+|---|---|---|
+| `--paper` | `#efe5cd` | `#0b3552` |
+| `--paper-2` (notes) | `#e6d9bb` | `#0a2e47` |
+| `--ink` | `#2a221a` | `#f6eedf` |
+| `--ink-soft` | `#5b4b3a` | `#c9d6d6` |
+| `--hand` (handwriting) | `#27486b` | `#bcd6e6` |
+| `--sepia` (place names, stipple) | `#7a5532` | `#d9b98a` |
+| `--low` | `#27486b` | `#bcd6e6` |
+| `--watch` | `#8a5a12` | `#e8c07a` |
+| `--high` | `#a32f26` | `#ff9a8c` |
+| `--line` / `--hair` | ink at 55% / 28% | cream at 45% / 22% |
+
+- Radius: none, except round risk dots.
+- Motion easing: `cubic-bezier(.16, 1, .3, 1)`.
+- Paper grain: SVG fractal noise at 7% plus a soft vignette.
+- Tap targets: 44px minimum; chart marks have a 34-unit invisible hit circle.
+
+## Chart
+
+- Projection: x = (lon − 51.45) / 2.5 × 1600, y = (25.25 − lat) / 1.5 × 1000. Phones zoom to the coast (viewBox `170 300 1430 560`).
+- Sea: broken horizontal hatching. Land and islands: stipple with contour rings. Compass rose with the red needle, top right.
+- Coastline and island outlines are approximate. The page says so ("sketch chart, not for navigation").
