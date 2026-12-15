@@ -34,7 +34,7 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
    | Cold water for the Gulf | 21 °C or less | 19 °C or less |
    | Strong wind blowing ashore (from the west round to the north-north-east) | 28 km/h or more | 38 km/h or more |
 
-   **0 to 1 points is ✓ Low alert, 2 to 3 is ! Stay alert, 4 or more is !! High alert.** The marks ✓, ! and !! sit inside every circle on the chart and on the day ruler, so the risk can be read without reading a word.
+   **0 to 1 points is ✓ Low alert, 2 to 3 is ! Stay alert, 4 or more is !! High alert, but only when the water is cold** (a cold-stun needs cold water, so a summer Shamal can never raise a High). The marks ✓, ! and !! sit inside every circle on the chart and on the day ruler, so the risk can be read without reading a word.
 3. The chart colours each stretch by its risk. The "where to look first" list ranks the stretches by risk, then by how many tracked turtles live within 30 km, counted from the Gulf Green Turtle Project's satellite tracks (51 turtles, 7,783 positions).
 4. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
 
@@ -65,12 +65,17 @@ What works: the live 7-day forecast for all seven stretches, the risk score, the
 
 Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent.
 
-## How we know the score works
+## How far the score is proven
 
-We ran the score over the last two winters of real sea temperature and wind (Open-Meteo archive, December to February):
+We tested the score the way a scientist would, and wrote down what it had to show **before** running anything: [`PREREGISTRATION.md`](PREREGISTRATION.md), frozen with the git tag `prereg-2026-12-15`. The results so far are in [`analysis/RESULTS.md`](analysis/RESULTS.md). Every number in this README is labelled and sourced in [`EVIDENCE.md`](EVIDENCE.md).
 
-- **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard puts Bu Tinah and Marawah, where the most tracked turtles live, on **!! High alert**: the sea had cooled to 19.6 °C, with wind at 38 km/h from the north. The four days before it are already on **! Stay alert**.
-- **It does not cry wolf.** At Bu Tinah, Al Mirfa and Al Sila, "High alert" comes up on only 1 to 9 days in a whole winter, so when it appears, it is worth acting on.
+We replayed 44 winters (1982 to 2026) of NOAA satellite sea temperature and ERA5 wind for all seven stretches, and checked the forecasts as they were issued.
+
+- **The data it runs on is reliable.** The app's sea-temperature feed agrees with NOAA's satellite record (correlation 0.97 to 0.99, within 0.4 to 0.75 °C). The level forecast a day ahead matches what then happened on **95 %** of winter days (92 % three days ahead).
+- **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard puts Bu Tinah and Marawah on **!! High alert** (the sea had cooled to 19.6 °C, with a 38 km/h north wind), after four days of **! Stay alert**. This is the event the rules were tuned on, so it shows the rules do what they were built to do. It is not proof on its own.
+- **The test found a flaw, and we fixed it.** The original rules could raise High on a 30 °C summer day, when cooling and a summer Shamal coincided. Cold-stunning needs cold water, so High now needs the cold-water sign. That change came after the pre-registration, and it is reported as one.
+- **Still being worked on:** how often High comes up across 44 winters, how sensitive it is to each threshold, and how it compares with simpler rules. Those results will be published with the improvements they lead to.
+- **Not proven yet: that High days are stranding days.** No public record gives daily stranding counts; there is one dated spike, and it is the training event. The test that would settle it is already written (check 8). The request for daily intake counts to the rescue centres is drafted ([`proof/partnership/data-request.md`](proof/partnership/data-request.md)).
 
 ![The January 2025 replay at night: Bu Tinah and Marawah marked High on 22 January 2025, with the cold spell in the day ruler](docs/screenshots/january-2025.jpg)
 
@@ -82,6 +87,8 @@ Plain files. No build step and no keys. Location and installing only work over H
 python3 -m http.server 8000     # then open http://localhost:8000
 node tests/test.js              # the risk rules, including the January 2025 replay
 node scripts/turtle-counts.js occurrence.txt   # rebuild the tracked-turtle counts
+node analysis/fetch.mjs         # download 44 winters of sea temperature and wind (about 10 min)
+node analysis/check.mjs current # run the pre-registered checks (frozen: the rules as registered)
 ```
 
 Where things are:
@@ -96,7 +103,11 @@ icons/                app icons
 tests/test.js         tests for the risk rules
 scripts/              turtle-counts.js, which rebuilds the tracked-turtle counts
 docs/                 DESIGN.md (the look) and the screenshots in this README
-proof/user-tests/     tester feedback, roles only
+proof/user-tests/     tester feedback (roles only) and the round 2 protocol
+proof/partnership/    the data request to rescue centres
+analysis/             the checks of the score: data download, checks, events, RESULTS.md
+PREREGISTRATION.md    what the checks had to show, written before running them
+EVIDENCE.md           every number, labelled and sourced
 ```
 
 ## Credits
