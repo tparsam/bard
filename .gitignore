@@ -5,3 +5,6 @@
 v-derive.html
 v-sbs.html
 .vercel
+analysis/data/bard-frozen.cjs
+# Open-Meteo forecast archives (19 MB): node analysis/fetch.mjs downloads them again in a minute
+analysis/data/prev_*.json

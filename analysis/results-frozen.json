@@ -1,0 +1,246 @@
+{
+ "check1": [
+  {
+   "id": "bu_tinah",
+   "oisstCellKm": 8.6,
+   "days": 336,
+   "bias": -0.62,
+   "r": 0.99,
+   "rDailyChange": 0.95,
+   "minOpenMeteo": 19.4,
+   "minOisst": 19.53
+  },
+  {
+   "id": "mirfa",
+   "oisstCellKm": 12.8,
+   "days": 336,
+   "bias": -0.65,
+   "r": 0.98,
+   "rDailyChange": 0.93,
+   "minOpenMeteo": 19.1,
+   "minOisst": 19.74
+  },
+  {
+   "id": "ruwais",
+   "oisstCellKm": 9.4,
+   "days": 336,
+   "bias": -0.75,
+   "r": 0.97,
+   "rDailyChange": 0.94,
+   "minOpenMeteo": 19.3,
+   "minOisst": 19.54
+  },
+  {
+   "id": "sir_bani_yas",
+   "oisstCellKm": 8.6,
+   "days": 336,
+   "bias": -0.49,
+   "r": 0.99,
+   "rDailyChange": 0.95,
+   "minOpenMeteo": 19.5,
+   "minOisst": 19.54
+  },
+  {
+   "id": "dalma",
+   "oisstCellKm": 12.8,
+   "days": 336,
+   "bias": -0.39,
+   "r": 0.98,
+   "rDailyChange": 0.96,
+   "minOpenMeteo": 19.5,
+   "minOisst": 18.97
+  },
+  {
+   "id": "yasat",
+   "oisstCellKm": 12.8,
+   "days": 336,
+   "bias": -0.55,
+   "r": 0.98,
+   "rDailyChange": 0.93,
+   "minOpenMeteo": 18.2,
+   "minOisst": 18.34
+  },
+  {
+   "id": "sila",
+   "oisstCellKm": 9.4,
+   "days": 336,
+   "bias": -0.6,
+   "r": 0.98,
+   "rDailyChange": 0.94,
+   "minOpenMeteo": 18.2,
+   "minOisst": 18.35
+  }
+ ],
+ "check2": {
+  "openMeteo": [
+   "01-17 1 low",
+   "01-18 2 watch",
+   "01-19 3 watch",
+   "01-20 3 watch",
+   "01-21 3 watch",
+   "01-22 4 high"
+  ],
+  "oisst": [
+   "01-17 1 low",
+   "01-18 2 watch",
+   "01-19 3 watch",
+   "01-20 3 watch",
+   "01-21 3 watch",
+   "01-22 4 high"
+  ]
+ },
+ "check3": {
+  "winters": 44,
+  "highShareMean": 14.87,
+  "highShareMax": 34.44,
+  "worstWinter": 1982,
+  "highDaysPerWinterMean": 11.7,
+  "watchDaysPerWinterMean": 40.93,
+  "highOutsideNovMar": 72,
+  "perWinter": {
+   "1982": 31,
+   "1983": 25,
+   "1984": 18,
+   "1985": 10,
+   "1986": 7,
+   "1987": 12,
+   "1988": 21,
+   "1989": 13,
+   "1990": 11,
+   "1991": 18,
+   "1992": 10,
+   "1993": 3,
+   "1994": 8,
+   "1995": 10,
+   "1996": 11,
+   "1997": 10,
+   "1998": 2,
+   "1999": 11,
+   "2000": 5,
+   "2001": 10,
+   "2002": 12,
+   "2003": 8,
+   "2004": 11,
+   "2005": 11,
+   "2006": 19,
+   "2007": 17,
+   "2008": 15,
+   "2009": 7,
+   "2010": 8,
+   "2011": 30,
+   "2012": 8,
+   "2013": 16,
+   "2014": 10,
+   "2015": 11,
+   "2016": 12,
+   "2017": 8,
+   "2018": 6,
+   "2019": 16,
+   "2020": 1,
+   "2021": 11,
+   "2022": 4,
+   "2023": 6,
+   "2024": 15,
+   "2025": 7
+  }
+ },
+ "check4": {
+  "trainingPeakPoints": 4,
+  "shareOfWinterDaysAtOrAbove": 14.16
+ },
+ "check5": {
+  "alertDays": 515,
+  "bard": {
+   "days": 515,
+   "catchesTraining": true
+  },
+  "coldOnly": {
+   "days": 515,
+   "catchesTraining": false,
+   "overlapWithBard": 36.31
+  },
+  "calendar": {
+   "days": 485,
+   "catchesTraining": false,
+   "overlapWithBard": 19.61
+  },
+  "windOnly": {
+   "days": 515,
+   "catchesTraining": true,
+   "overlapWithBard": 51.26
+  },
+  "calendarDays": [
+   "01-31",
+   "02-02",
+   "02-03",
+   "02-04",
+   "02-05",
+   "02-06",
+   "02-07",
+   "02-08",
+   "02-09",
+   "02-10",
+   "02-11",
+   "02-12"
+  ]
+ },
+ "check6": {
+  "cold -0.5": {
+   "highDaysPerWinter": 9.3,
+   "change": -20.55,
+   "trainingStaysHigh": true
+  },
+  "cold +0.5": {
+   "highDaysPerWinter": 14.25,
+   "change": 21.79,
+   "trainingStaysHigh": true
+  },
+  "cooling -0.5": {
+   "highDaysPerWinter": 23.14,
+   "change": 97.75,
+   "trainingStaysHigh": true
+  },
+  "cooling +0.5": {
+   "highDaysPerWinter": 5.7,
+   "change": -51.24,
+   "trainingStaysHigh": false
+  },
+  "wind -5": {
+   "highDaysPerWinter": 17.86,
+   "change": 52.68,
+   "trainingStaysHigh": true
+  },
+  "wind +5": {
+   "highDaysPerWinter": 7.8,
+   "change": -33.37,
+   "trainingStaysHigh": false
+  }
+ },
+ "check7": {
+  "1 day ahead": {
+   "days": 224,
+   "agree": 95.09,
+   "withinOneLevel": 100,
+   "highDays": 21,
+   "highForecastAsHigh": 20,
+   "highForecastTotal": 21
+  },
+  "2 days ahead": {
+   "days": 224,
+   "agree": 93.3,
+   "withinOneLevel": 100,
+   "highDays": 21,
+   "highForecastAsHigh": 19,
+   "highForecastTotal": 21
+  },
+  "3 days ahead": {
+   "days": 224,
+   "agree": 91.96,
+   "withinOneLevel": 100,
+   "highDays": 21,
+   "highForecastAsHigh": 18,
+   "highForecastTotal": 21
+  }
+ },
+ "check8": "waiting for daily intake counts from a rescue centre"
+}
