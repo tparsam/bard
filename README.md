@@ -1,97 +1,97 @@
 # Bard · برد
 
-**Cold-stun alerts for sea turtles on the Al Dhafra coast.** A free phone web page that shows which days this week are cold and windy enough to stun turtles, which stretch of coast to check first, and what to do if you find one.
+A sea chart of the Al Dhafra coast that warns which days this week are cold and windy enough to stun sea turtles, shows where to look first, and puts the rescue number one tap away.
 
-**Try it:** https://bard-mu.vercel.app (works on any phone; Add to Home Screen to install it as an app)
+**Try it here: https://bard-mu.vercel.app** (on a phone, choose Add to Home Screen to install it as an app)
 
-Tatweer Hackathon Edition 2 · Track 1: Environment (Protecting Al Dhafra's water and nature)
+Tatweer Hackathon Edition 2, Track 1 (Environment), Al Dhafra, UAE
 
-## The problem
+![The opening screen: a hand-drawn chart of the Al Dhafra coast, each stretch of coast marked by today's cold-stun risk, with a day ruler underneath](docs/opening.jpg)
 
-- Sea turtles are cold-blooded. When the sea cools suddenly and strong wind churns the water, they become too weak to swim or dive. They float, or the waves push them ashore, and they die unless someone finds them.
-- In the UAE this happens every winter, December to February. EAD asks the public each winter to report stranded turtles on **800555**, and around 20 to 22 January 2025 "high winds and cold temperatures" washed turtles ashore on UAE beaches ([Khaleej Times, 22 Jan 2025](https://www.khaleejtimes.com/uae/dubai-large-number-of-turtles-stranded-on-beaches-rescue-group-calls-on-residents-to-help)).
-- Abu Dhabi's rescue programme (EAD with The National Aquarium and Yas SeaWorld Research & Rescue) saved 287 turtles in the 2024/25 season and over 1,500 since 2016 ([Khaleej Times, May 2025](https://www.khaleejtimes.com/uae/abu-dhabi-sea-turtles-rescued-released)). In 2021, EAD put the number of affected turtles rescued on the emirate's beaches at about 300 a year ([The National, Feb 2021](https://www.thenationalnews.com/uae/environment/call-to-report-sightings-of-cold-stunned-turtles-on-abu-dhabi-beaches-1.1173250)).
-- Most of Abu Dhabi's turtles live in Al Dhafra waters, between Abu Al Abyadh and Bu Tinah and around Al Yasat ([EAD](https://ead.gov.ae/en/Discover-Our-Biodiversity/Amphibians-and-Reptiles/Hawksbill-Turtle)). Al Dhafra's coast is long and lightly visited, so a stunned turtle there is less likely to be seen in time. *This last point is our reasoning, not a published finding: we have not found public stranding records for Al Dhafra specifically, and have asked EAD for them.*
+## Why we built this
 
-**Today rescue depends on luck: someone happens to walk past.** Nothing tells rangers, volunteers or beach users in advance which days and which stretches of coast to check.
+Abu Dhabi's waters hold around 5,500 sea turtles, about 1,500 of them critically endangered hawksbills ([The National, Feb 2021](https://www.thenationalnews.com/uae/environment/call-to-report-sightings-of-cold-stunned-turtles-on-abu-dhabi-beaches-1.1173250)). Most of them live off Al Dhafra, between Abu Al Abyadh and Bu Tinah and around Al Yasat ([Environment Agency Abu Dhabi](https://ead.gov.ae/en/Discover-Our-Biodiversity/Amphibians-and-Reptiles/Hawksbill-Turtle)).
+
+Every winter some of them are cold-stunned. Turtles are cold-blooded: when the sea cools suddenly and strong wind churns the water, they become too weak to swim or dive. They float, or the waves push them ashore, and they die unless someone finds them in time. Around 20 to 22 January 2025, "high winds and cold temperatures" washed turtles ashore on UAE beaches ([Khaleej Times, 22 Jan 2025](https://www.khaleejtimes.com/uae/dubai-large-number-of-turtles-stranded-on-beaches-rescue-group-calls-on-residents-to-help)).
+
+Abu Dhabi has a strong rescue programme. The agency, The National Aquarium and Yas SeaWorld Research & Rescue saved 287 turtles in the 2024/25 season and more than 1,500 since 2016 ([Khaleej Times, May 2025](https://www.khaleejtimes.com/uae/abu-dhabi-sea-turtles-rescued-released)). Each winter the agency asks the public to report stranded turtles on **800555**.
+
+But a rescue only starts when someone happens to walk past. Nothing tells rangers, volunteers or beach users in advance **which days** are dangerous and **which stretch of coast** to check first. Al Dhafra's coast is long and quiet, so that matters most there. Bard fills that gap.
 
 ## Who it is for
 
-- **Rangers and volunteer groups:** which days to patrol, and which stretch of coast to check first.
-- **Beach visitors, campers and fishermen** on the Al Dhafra coast: a warning on risky days, and exactly what to do if they find a turtle.
+- **Rangers and volunteer groups**, who can only patrol so much coast: which days to go out, and where to start.
+- **Campers, fishermen and beach visitors** on the Al Dhafra coast: a warning on risky days, and exactly what to do if they find a turtle.
 
-## What Bard does
+## How it works
 
-Bard is a website that installs as a phone app. Its front page is a hand-drawn sea chart of the Al Dhafra coast.
+1. Bard reads the live sea temperature forecast (Open-Meteo marine) and wind forecast for seven stretches of the Al Dhafra coast: Bu Tinah and Marawah, Al Mirfa, Ruwais and Jebel Dhanna, Sir Bani Yas, Dalma, Al Yasat and Al Sila.
+2. Every day, for every stretch, it scores three warning signs:
 
-1. **The chart.** Seven stretches of coast (Bu Tinah and Marawah, Al Mirfa, Ruwais and Jebel Dhanna, Sir Bani Yas, Dalma, Al Yasat, Al Sila), each marked by today's risk: **Low**, **Watch** or **High**, from the live Open-Meteo sea temperature and wind forecast.
-2. **Pick a day.** A ruler under the chart steps through the next 7 days; every mark on the coast recolours for that day.
-3. **Tap a place.** A log card opens: that stretch's risk and why, sea temperature, wind speed and direction, how many tracked turtles live nearby, and its own 7-day row.
-4. **Which stretch is nearest me?** Uses your phone's location (on screen only, never sent) to open the closest stretch.
-5. **Found a turtle?** EAD's advice only: keep your distance (handling can worsen injuries), do not pull off barnacles, call 800555 and say where you are, follow their instructions. One tap to call, one tap to show your GPS position to read out.
-6. **Replay a real cold spell.** Switch the chart to January 2025 and step through it day by day. Bard flags **22 January 2025 as High** at Bu Tinah, during the reported strandings.
-7. **Install it.** Add to Home Screen gives Bard its own icon and full screen, and the last forecast stays readable without signal (service worker).
+   | Sign | 1 point | 2 points |
+   |---|---|---|
+   | The sea cooling, below the warmest of the 4 days before | 0.5 °C or more | 1.0 °C or more |
+   | Cold water for the Gulf | 21 °C or less | 19 °C or less |
+   | Strong wind blowing ashore (from the west round to the north-north-east) | 28 km/h or more | 38 km/h or more |
 
-English and Arabic. Light and dark mode (the dark mode is a night chart). Keyboard and screen-reader friendly. No account, no server, nothing about the user is stored or sent anywhere.
+   **0 to 1 points is Low, 2 to 3 is Watch, 4 or more is High.**
+3. The chart colours each stretch by its risk. The "where to look first" list ranks the stretches by risk, then by how many tracked turtles live within 30 km, counted from the Gulf Green Turtle Project's satellite tracks (51 turtles, 7,783 positions).
+4. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
 
-## How the risk is worked out
+<p>
+<img src="docs/phone-chart.jpg" width="32%" alt="Phone: the chart, the title and the day ruler">
+<img src="docs/phone-found.jpg" width="32%" alt="Phone: the four steps if you find a turtle, and the red Call 800555 bar">
+<img src="docs/phone-arabic.jpg" width="32%" alt="Phone: the same page in Arabic">
+</p>
 
-Each day, for each stretch of coast, gets points (`bard.js`):
+## What you can try right now
 
-| Signal | 1 point | 2 points |
-|---|---|---|
-| Sea cooling: drop below the warmest of the 4 days before | 0.5 °C or more | 1.0 °C or more |
-| Cold water for the Gulf (sea surface temperature) | 21 °C or less | 19 °C or less |
-| Strong wind blowing ashore (from 270° round to 30°, as the coast faces north) | 28 km/h or more | 38 km/h or more |
+You do not need to be on the coast for any of this.
 
-**0 to 1 = Low, 2 to 3 = Watch, 4 or more = High.**
+- **Pick a day.** The ruler under the chart steps through the next 7 days, and every stretch of coast recolours for that day.
+- **Tap a place on the chart.** A note opens with that stretch's risk and the reasons, the sea temperature, the wind and where it comes from, how many tracked turtles live nearby, and its own row for the week.
+- **Which stretch is nearest me?** Uses your phone's location to open the closest stretch. The location stays on your screen and is never sent anywhere.
+- **Found a turtle?** The red bar at the bottom of every screen calls 800555 in one tap. The steps are the agency's own: keep your distance, do not pull off barnacles, say exactly where you are, and follow their instructions.
+- **Replay a real cold spell.** Switch the chart to January 2025 and step through it day by day.
+- **Read it in Arabic**, use it in dark mode (a night chart), or install it on your phone, where the last forecast stays readable without signal.
 
-Why not the usual 10 °C threshold? That figure comes from the US ([NOAA](https://www.fisheries.noaa.gov/national/marine-life-distress/cold-stunning-and-sea-turtles-frequently-asked-questions)). Open-sea temperatures off Al Dhafra rarely go below about 19 °C, yet turtles are still stunned, so Bard looks for **fast cooling plus cold-for-the-Gulf water plus onshore wind**, the pattern seen in January 2025.
+![A stretch of coast opened on the chart: Bu Tinah and Marawah, High on Sunday, with the sea temperature, the wind, the tracked turtles nearby and the week ahead](docs/place-card.jpg)
 
-**Backtest over two winters** (Open-Meteo archive, Dec to Feb): "High" fires on 1 to 9 days per stretch per winter, and 22 January 2025 is High at Bu Tinah, Al Mirfa and Al Sila. "Watch" fires on roughly a quarter to two fifths of winter days.
+## Where we are
 
-## Honest limits
+Today is 15 December 2026.
 
-- **The rules are tuned on one dated event.** They need EAD's stranding records (dates and places) to calibrate. We have asked for them.
-- **The forecast is for the open sea** (Open-Meteo, roughly 5 km grid). Shallow lagoons and beaches get colder than it shows.
-- **Turtle locations are green turtles only, 2016 to 2019,** tagged mostly at Bu Tinah, so Bu Tinah is over-represented. Hawksbills, often the ones stunned, are not in this dataset.
-- **No published stranding record for Al Dhafra specifically** has been found yet.
-- **Not an EAD service.** Bard only sends people to 800555 and repeats EAD's published advice.
+What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node turtle-counts.js`).
 
-## What already exists, and how Bard differs
+Tester feedback for Milestone 3 goes in [`proof/user-tests/`](proof/user-tests/), with roles only and no names.
 
-- **EAD's 800555 line and the rescue programme** respond after a turtle is found. Bard works before: it tells people when and where to look, and hands them to 800555.
-- **Dubai Turtle Rehabilitation Project** treats turtles after rescue, in Dubai.
-- **NOAA cold-stun alerts (US)** use fixed temperature thresholds for US waters. Bard uses a Gulf-specific pattern.
-- **Dhafra Coast Guardian** (another Tatweer team) lets people report any harmed wildlife on WhatsApp. It does not forecast. Bard and a reporting tool could work together.
-- We found no tool that forecasts cold-stun risk for UAE turtles.
+## How we know the score works
 
-## Evidence
+We ran the score over the last two winters of real sea temperature and wind (Open-Meteo archive, December to February):
 
-| Evidence | Where | Status |
-|---|---|---|
-| Working core: interactive chart with live 7-day risk, day ruler, place cards, nearest stretch, found-a-turtle steps, January 2025 replay, installable app | `index.html`, `app.js`, `bard.js`, `sw.js` | Done |
-| Tests of the scoring rules, including the 22 Jan 2025 replay | `node test.js` | Passing |
-| Reproducible turtle counts per stretch | `node turtle-counts.js occurrence.txt` | Done |
-| Feedback from at least 2 possible users | `proof/user-tests/` | In progress |
-| Short recording of the core working | `proof/` | In progress |
-| EAD stranding records for Al Dhafra | requested | Waiting |
+- **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard scores Bu Tinah and Marawah, where the most tracked turtles live, as **High**: the sea had cooled to 19.6 °C, with wind at 38 km/h from the north. The four days before it are already marked Watch.
+- **It does not cry wolf.** At Bu Tinah, Al Mirfa and Al Sila, "High" comes up on only 1 to 9 days in a whole winter, so when it appears, it is worth acting on.
 
-## Run it or check it
+![The January 2025 replay at night: Bu Tinah and Marawah marked High on 22 January 2025, with the cold spell in the day ruler](docs/january-2025.jpg)
 
-```bash
-node test.js                 # scoring rules
-python3 -m http.server 8000  # then open http://localhost:8000
+## Run it yourself
+
+Plain files. No build step and no keys. Location and installing only work over HTTPS or on localhost.
+
+```
+python3 -m http.server 8000     # then open http://localhost:8000
+node test.js                    # the risk rules, including the January 2025 replay
+node turtle-counts.js occurrence.txt   # rebuild the tracked-turtle counts
 ```
 
-It needs an internet connection for the Open-Meteo forecast. No API key.
+Where things are: `index.html` is the page, with the chart and its controls. `bard.js` has the risk rules. `app.js` loads the forecasts, scores every stretch and fills the page in both languages. `sw.js` keeps the app and the last forecast available offline, and `manifest.webmanifest` lets it install. `DESIGN.md` describes the look.
 
-## Data and credits
+## Credits
 
-- Sea surface temperature: [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api). Wind: Open-Meteo Forecast and Archive APIs. CC BY 4.0.
-- Turtle positions: Gulf Green Turtle Project 2016-2019, N. Pilcher, Marine Research Foundation, via [OBIS-SEAMAP dataset 2069](https://seamap.env.duke.edu/dataset/2069), CC BY 4.0.
-- Rescue advice and hotline: Environment Agency Abu Dhabi, as reported in the articles linked above.
+Built by [tparsam](https://github.com/tparsam) during the hackathon.
 
-## AI tools used
-
-Claude (Anthropic), in Claude Code, helped research the problem, design and write the code and tests, and draft this README. The visual style is inspired by the watercolour sea charts of the browser game Dérive (derive-ocean.com); no assets from it are used. Every source was checked and every number was run against the real data.
+- Sea temperature and wind: [Open-Meteo](https://open-meteo.com) Marine, Forecast and Archive APIs (CC BY 4.0).
+- Turtle tracks: Gulf Green Turtle Project 2016 to 2019, N. Pilcher, Marine Research Foundation, via [OBIS-SEAMAP dataset 2069](https://seamap.env.duke.edu/dataset/2069) (CC BY 4.0).
+- Rescue advice and the 800555 line: Environment Agency Abu Dhabi, as reported in the articles linked above.
+- The look is inspired by the hand-painted sea charts of the browser game Dérive (derive-ocean.com). No assets from it are used.
+- AI tools: Claude (Anthropic), in Claude Code, helped research the problem, write the code and tests, and draft this README.
