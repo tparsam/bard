@@ -13,8 +13,10 @@ const RULES = {
 const onshore = (dir) => dir >= 270 || dir <= 30;
 const pick = (rules, test) => (rules.find(([limit]) => test(limit)) || [0, 0])[1];
 
-function level(points) {
-  return points >= 4 ? 'high' : points >= 2 ? 'watch' : 'low';
+// High needs cold water: cooling and a summer Shamal alone reached 4 points on 30 C days in the
+// 1982-2026 backtest, and no turtle is cold-stunned in warm water (analysis/RESULTS.md, change 1).
+function level(points, cold = 1) {
+  return points >= 4 && cold > 0 ? 'high' : points >= 2 ? 'watch' : 'low';
 }
 
 function score({ sst, prev = [], wind, dir }) {
@@ -27,7 +29,7 @@ function score({ sst, prev = [], wind, dir }) {
     wind: wind != null && dir != null && onshore(dir) ? pick(RULES.wind, (l) => wind >= l) : 0,
   };
   const points = parts.cooling + parts.cold + parts.wind;
-  return { points, level: level(points), reasons: Object.keys(parts).filter((k) => parts[k] > 0), drop };
+  return { points, level: level(points, parts.cold), reasons: Object.keys(parts).filter((k) => parts[k] > 0), drop };
 }
 
 // Score every day of an API series, each day against the 4 days before it

@@ -29,6 +29,11 @@ assert.strictEqual(B.level(1), 'low');
 assert.strictEqual(B.level(2), 'watch');
 assert.strictEqual(B.level(4), 'high');
 
+// High needs cold water: a summer Shamal cooling 30 C water scores 4 points but stays Stay alert
+r = B.score(day(29.0, [30.2, 30.1, 30.0, 29.8], 40, 313));
+assert.strictEqual(r.points, 4, 'summer Shamal: fast cooling + gale');
+assert.strictEqual(r.level, 'watch', 'no High without cold water');
+
 // Replay of 22 Jan 2025 at Bu Tinah (Open-Meteo: SST 19.6, previous 4 days 20.4 20.0 19.8 19.8, wind 38 km/h from 359)
 r = B.score(day(19.6, [20.4, 20.0, 19.8, 19.8], 38, 359));
 assert.strictEqual(r.level, 'high', '22 Jan 2025 cold windy spell is flagged high');
