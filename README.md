@@ -1,6 +1,6 @@
 # Bard · برد
 
-A sea chart of the Al Dhafra coast that warns which days this week are cold and windy enough to stun sea turtles, shows where to look first, and puts the rescue number one tap away.
+A sea chart of the Al Dhafra coast that warns which days this week are cold and windy enough to stun sea turtles, shows where to look first, sends a notification to your phone on alert days, and puts the rescue number one tap away.
 
 **Try it here: https://bard-mu.vercel.app** (on a phone, choose Add to Home Screen to install it as an app)
 
@@ -36,7 +36,8 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
 
    **0 to 1 points is ✓ Low alert, 2 to 3 is ! Stay alert, 4 or more is !! High alert, but only when the water is cold** (a cold-stun needs cold water, so a summer Shamal can never raise a High). The marks ✓, ! and !! sit inside every circle on the chart and on the day ruler, so the risk can be read without reading a word.
 3. The chart colours each stretch by its risk. The "where to look first" list ranks the stretches by risk, then by how many tracked turtles live within 30 km, counted from the Gulf Green Turtle Project's satellite tracks (51 turtles, 7,783 positions).
-4. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
+4. Anyone who ticks the stretches they care about gets one notification on the morning of an alert day, with a heads-up up to two days ahead. A job runs every day at 07:00 Gulf time with the same forecast and the same rules as the page.
+5. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
 
 <p>
 <img src="docs/screenshots/phone-chart.jpg" width="32%" alt="Phone: the chart, the title and the day ruler">
@@ -69,7 +70,11 @@ Today is 18 December 2026.
 - `9bb0bd5` the rule change: High alert needs cold water (`js/bard.js`, `js/app.js`, `sw.js`, `tests/test.js`)
 - `fd3f20f` the results, the evidence table, the round 2 test protocol and the data request (`analysis/RESULTS.md`, `EVIDENCE.md`, `proof/`), and the "How far the score is proven" section below
 
-What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
+One commit was both written and pushed on 18 December 2026:
+
+- `7939aa8` phone alerts (`api/`, `tests/alerts.js`, `scripts/vapid.js`, `vercel.json`, `sw.js`), the one-column layout and the cleaner chart (`index.html`, `js/`), and new screenshots
+
+What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, phone alerts for the stretches you choose, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay, and so do the phone alerts (`node tests/alerts.js`). The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
 
 ### Phone alerts: how they are sent
 
@@ -80,7 +85,7 @@ The page is static; three small files under `api/` do the sending on Vercel, wit
 - Setup, once, in the Vercel project: run `node scripts/vapid.js` and add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`; add `CRON_SECRET` (any long random string); add an Upstash Redis store from the Storage tab (it provides `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Then redeploy.
 
 
-Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent.
+Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent. Both tried it on 15 December, before phone alerts and the one-column layout were added, so those two changes have not been tested by users yet.
 
 ## How far the score is proven
 
@@ -115,11 +120,14 @@ Where things are:
 index.html            the page: the chart and its controls
 sw.js                 keeps the app and the last forecast available offline
 manifest.webmanifest  lets it install as an app
-js/bard.js            the risk rules
-js/app.js             loads the forecasts, scores every stretch, fills the page in both languages
+js/bard.js            the risk rules, the seven stretches and the forecast loader (shared by the page and the alerts)
+js/app.js             scores every stretch and fills the page in both languages
 icons/                app icons
+api/                  phone alerts: subscribe.js stores a choice, notify.js sends the daily alerts
+vercel.json           runs api/notify.js every day at 07:00 Gulf time
 tests/test.js         tests for the risk rules
-scripts/              turtle-counts.js, which rebuilds the tracked-turtle counts
+tests/alerts.js       tests for the phone alerts
+scripts/              turtle-counts.js rebuilds the tracked-turtle counts; vapid.js makes the alert keys
 docs/                 DESIGN.md (the look) and the screenshots in this README
 proof/user-tests/     tester feedback (roles only) and the round 2 protocol
 proof/partnership/    the data request to rescue centres
