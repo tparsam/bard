@@ -10,6 +10,15 @@ The look of an antique sea chart on parchment, after the browser game Dérive (d
 - **Risk is always a mark, a word and a colour.** ✓ Low alert (yellow), ! Stay alert (orange), !! High alert (red), ? where there is no data. The marks sit inside the chart circles and on the day ruler so people who cannot read can still use it. Never colour alone.
 - **One authored motion:** the chart is painted in from left to right on load. High-risk marks swell slowly. Sections ink in once as they scroll into view. All of it stops under reduced motion.
 
+## Layout
+
+- **One column, one idea per section.** After the chart the page is a single 42rem column: this week, where to look, the rescue note, the January 2025 replay, install. Sections are separated by generous space (4.5 to 7.5rem) and one hairline. Nothing sits side by side.
+- **The chart carries names and marks only.** The level words live in the lists below and in the place card, not next to every place name.
+- **The hero holds the day ruler and one quiet line of three words under it:** This week, January 2025, Nearest to me. Short labels, wide gaps, no boxes.
+- **Long detail is folded.** The eleven replay days and the scoring rules sit in native `<details>`.
+- **Forms are log rows too.** The alert choices are plain checkboxes and radios on hairline rows, 52px tall, with one solid ink button (the only filled button besides the red call button).
+- **The mark** (compass needle on parchment, `icons/icon.svg`) signs the footer with the name and the one-line promise.
+
 ## Tokens
 
 | Token | Light (parchment) | Dark (night chart) |
@@ -33,6 +42,6 @@ The look of an antique sea chart on parchment, after the browser game Dérive (d
 
 ## Chart
 
-- Projection: x = (lon − 51.45) / 2.5 × 1600, y = (25.25 − lat) / 1.5 × 1000. Phones zoom to the coast (viewBox `170 300 1430 560`).
+- Projection: x = (lon − 51.45) / 2.5 × 1600, y = (25.25 − lat) / 1.5 × 1000. Phones zoom to the coast (viewBox `215 290 1120 640`).
 - Sea: broken horizontal hatching. Land and islands: stipple with contour rings. Compass rose with the red needle, top right.
 - Coastline and island outlines are approximate. The page says so ("sketch chart, not for navigation").

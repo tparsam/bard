@@ -43,5 +43,32 @@ function series({ time, sst, wind, dir }) {
 // Where to look first: highest risk today, then the most turtles nearby
 const rank = (stretches) => [...stretches].sort((a, b) => b.today.points - a.today.points || b.turtles - a.turtles);
 
-const Bard = { RULES, score, series, level, rank, onshore };
+// Stretches of coast: forecast point at sea, and distinct tracked turtles within 30 km
+const PLACES = [
+  { id: 'bu_tinah', lat: 24.62, lon: 53.04, turtles: 36, en: 'Bu Tinah and Marawah', ar: 'بوطينة ومروح' },
+  { id: 'mirfa', lat: 24.29, lon: 53.46, turtles: 17, en: 'Al Mirfa', ar: 'المرفأ' },
+  { id: 'ruwais', lat: 24.29, lon: 52.63, turtles: 13, en: 'Ruwais and Jebel Dhanna', ar: 'الرويس وجبل الظنة' },
+  { id: 'sir_bani_yas', lat: 24.38, lon: 52.54, turtles: 9, en: 'Sir Bani Yas', ar: 'صير بني ياس' },
+  { id: 'dalma', lat: 24.54, lon: 52.29, turtles: 5, en: 'Dalma', ar: 'دلما' },
+  { id: 'yasat', lat: 24.29, lon: 51.96, turtles: 2, en: 'Al Yasat islands', ar: 'جزر الياسات' },
+  { id: 'sila', lat: 24.21, lon: 51.88, turtles: 2, en: 'Al Sila', ar: 'السلع' },
+];
+const FORECAST = { range: 'past_days=4&forecast_days=7', windApi: 'https://api.open-meteo.com/v1/forecast' };
+
+// One Open-Meteo call per API for all stretches; arrays come back in the same order
+async function load(params = FORECAST) {
+  const lat = PLACES.map((p) => p.lat).join(','), lon = PLACES.map((p) => p.lon).join(',');
+  const q = `latitude=${lat}&longitude=${lon}&timezone=Asia%2FDubai&${params.range}`;
+  const [m, w] = await Promise.all([
+    fetch(`https://marine-api.open-meteo.com/v1/marine?${q}&daily=sea_surface_temperature_min`).then((r) => r.json()),
+    fetch(`${params.windApi}?${q}&daily=wind_speed_10m_max,wind_direction_10m_dominant`).then((r) => r.json()),
+  ]);
+  if (!Array.isArray(m) || !Array.isArray(w)) throw new Error((m && m.reason) || (w && w.reason) || 'bad response');
+  return PLACES.map((p, i) => ({
+    ...p,
+    days: series({ time: m[i].daily.time, sst: m[i].daily.sea_surface_temperature_min, wind: w[i].daily.wind_speed_10m_max, dir: w[i].daily.wind_direction_10m_dominant }),
+  }));
+}
+
+const Bard = { RULES, PLACES, FORECAST, score, series, level, rank, onshore, load };
 if (typeof module !== 'undefined') module.exports = Bard;

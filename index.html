@@ -71,7 +71,7 @@
 
   /* Controls over the empty land at the foot of the chart */
   .deck { position: relative; z-index: 1; padding: 1rem 1.25rem 1.5rem; display: grid; gap: .9rem; justify-items: center; }
-  .row { display: flex; flex-wrap: wrap; gap: .25rem 2.5rem; justify-content: center; align-items: center; }
+  .row { display: flex; flex-wrap: wrap; gap: 0 2.25rem; justify-content: center; }
   .modes { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
   .modes button { background: none; border: 0; font-size: 1.15rem; padding: .25rem .1rem; min-height: 44px; cursor: pointer; border-bottom: 1px solid transparent; color: var(--ink-soft); }
   .modes button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
@@ -89,8 +89,6 @@
   .ruler button[aria-pressed="true"] .wd { color: var(--ink); }
   .hint { font-family: var(--script); color: var(--hand); font-size: 1.1rem; margin: 0; text-align: center; min-height: 1.5em; }
   .offline { margin: 0; padding: .35rem .9rem; border: 1px solid var(--watch); color: var(--ink); background: var(--paper-2); font-style: italic; text-align: center; }
-  .near { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; align-items: baseline; }
-  .near-out { font-family: var(--serif); font-style: italic; color: var(--ink); font-size: 1rem; }
 
   /* The log card for one stretch */
   .card { width: min(560px, calc(100% - 2.5rem)); margin: 0 auto 1.25rem; z-index: 1; background: var(--paper-2); border: 1px solid var(--line); padding: 1.1rem 1.3rem 1rem; box-shadow: 0 3px 6px -3px rgba(60, 40, 15, .35); position: relative; }
@@ -119,7 +117,7 @@
     .card { position: absolute; top: 5.5rem; inset-inline-start: 2rem; width: min(400px, 29vw); margin: 0; }
     .caption { position: absolute; bottom: .6rem; left: 0; right: 0; padding: 0; z-index: 1; }
   }
-  @media (max-width: 899px) { .hero { min-height: auto; } .toggles { background: var(--paper); padding: 0 .6rem; } }
+  @media (max-width: 899px) { .hero { min-height: auto; } .title { order: -1; padding-top: 3.75rem; } }
 
   /* Chart marks */
   #chart .mk { cursor: pointer; }
@@ -133,10 +131,7 @@
   #chart .mk[data-l="watch"] circle.ring { stroke: var(--watch); }
   #chart .mk[data-l="high"] circle.ring { stroke: var(--high); }
   #chart .mk:hover text, #chart .mk.sel text { text-decoration: underline; }
-  #chart text { font-family: var(--script); fill: var(--place); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
-  #chart tspan.lvl { font-family: var(--serif); font-variant: small-caps; letter-spacing: .06em; fill: var(--ink-soft); }
-  #chart tspan.lvl[data-l="watch"] { fill: var(--watch); font-weight: 600; font-size: 1.15em; }
-  #chart tspan.lvl[data-l="high"] { fill: var(--high); font-weight: 600; font-size: 1.25em; }
+  #chart text { direction: ltr; /* anchors keep their side in Arabic, so labels stay inside the chart */ font-family: var(--script); fill: var(--place); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
   #chart .mk[data-l="watch"] circle.ring, #chart .mk[data-l="high"] circle.ring { stroke-width: 3; opacity: 1; }
   #chart text.lv { font-family: var(--serif); font-style: italic; fill: var(--ink-soft); }
   @media (prefers-reduced-motion: no-preference) {
@@ -151,40 +146,57 @@
   }
   #chart circle.swell { fill: none; stroke: var(--high); stroke-width: 1.2; opacity: 0; }
 
-  /* The log book */
-  main.log { max-width: 900px; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
-  h2 { font-weight: 400; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin: 3.5rem 0 .3rem; letter-spacing: -0.01em; }
-  section:first-child h2 { margin-top: 0; }
-  .note-hand { font-family: var(--script); color: var(--hand); font-size: 1.2rem; margin: 0 0 1.25rem; max-width: 52ch; }
-  .lede { font-size: 1.25rem; max-width: 56ch; margin: 0 0 1rem; }
+  /* The log book: one column, one idea per section */
+  main.log { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+  main.log > section { padding-block: clamp(4.5rem, 12vh, 7.5rem); scroll-margin-top: 1rem; }
+  main.log > section + section { border-top: 1px solid var(--hair); }
+  h2 { font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.08; margin: 0 0 .6rem; letter-spacing: -0.01em; text-wrap: balance; }
+  .note-hand { font-family: var(--script); color: var(--hand); font-size: 1.25rem; line-height: 1.5; margin: 0 0 2rem; max-width: 46ch; }
+  .lede { font-size: 1.25rem; max-width: 56ch; margin: 0 0 1.25rem; }
   .week { display: grid; border-top: 1px solid var(--line); }
-  .day { display: grid; grid-template-columns: 9.5rem 6rem 1fr; gap: 1rem; align-items: baseline; padding: .7rem .25rem; border-bottom: 1px solid var(--hair); }
-  .day .d { font-style: italic; color: var(--ink-soft); }
-  .day b { font-weight: 500; font-variant: small-caps; letter-spacing: .04em; font-size: 1.15rem; }
+  .day { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; align-items: baseline; padding: 1rem .25rem; border-bottom: 1px solid var(--hair); }
+  .day .d { font-size: 1.2rem; }
+  .day b { font-weight: 500; font-variant: small-caps; letter-spacing: .04em; font-size: 1.15rem; white-space: nowrap; }
   .day[data-l="low"] b { color: var(--low); } .day[data-l="watch"] b { color: var(--watch); } .day[data-l="high"] b { color: var(--high); }
-  .day .t { font-variant-numeric: oldstyle-nums tabular-nums; }
-  @media (max-width: 560px) { .day { grid-template-columns: 1fr auto; } .day .t { grid-column: 1 / -1; font-size: .98rem; } }
-  .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: start; }
-  @media (max-width: 820px) { .split { grid-template-columns: 1fr; gap: 0; } }
-  ol.places { list-style: none; padding: 0; margin: 0; counter-reset: p; }
-  .place { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr auto; gap: .1rem .75rem; padding: .65rem 0; border-bottom: 1px solid var(--hair); }
+  .day .t { grid-column: 1 / -1; font-style: italic; color: var(--ink-soft); font-variant-numeric: oldstyle-nums tabular-nums; }
+  ol.places { list-style: none; padding: 0; margin: 0; counter-reset: p; border-top: 1px solid var(--line); }
+  .place { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr auto; gap: .15rem .75rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--hair); }
   .place::before { content: counter(p, lower-roman) "."; font-style: italic; color: var(--ink-soft); grid-row: span 2; }
-  .place .n { font-family: var(--script); color: var(--place); font-size: 1.3rem; line-height: 1.3; }
-  .place .lv { font-variant: small-caps; letter-spacing: .04em; font-weight: 500; }
+  .place .n { font-family: var(--script); color: var(--place); font-size: 1.45rem; line-height: 1.3; }
+  .place .lv { font-variant: small-caps; letter-spacing: .04em; font-weight: 500; white-space: nowrap; }
   .lv[data-l="low"] { color: var(--low); } .lv[data-l="watch"] { color: var(--watch); } .lv[data-l="high"] { color: var(--high); }
-  .place .why { grid-column: 2 / -1; font-style: italic; color: var(--ink-soft); font-size: .98rem; }
-  .found { margin-top: 3.5rem; padding: 1.6rem 1.6rem 1.3rem; background: var(--paper-2); border: 1px solid var(--line); box-shadow: 0 3px 6px -3px rgba(60, 40, 15, .35); transform: rotate(-.6deg); scroll-margin-top: 1rem; }
-  .found h2 { margin-top: 0; font-size: 2rem; }
-  .found ol { padding-inline-start: 1.3rem; margin: .5rem 0 1.2rem; display: grid; gap: .35rem; }
-  .call { display: inline-block; font-size: 1.5rem; text-decoration: none; border-bottom: 2px solid var(--high); color: var(--high); padding: .1rem 0; }
+  .place .why { grid-column: 2 / -1; font-style: italic; color: var(--ink-soft); }
+  .found .pin { max-width: 32rem; margin-inline: auto; padding: 2.2rem 2rem 1.8rem; background: var(--paper-2); border: 1px solid var(--line); box-shadow: 0 3px 6px -3px rgba(60, 40, 15, .35); transform: rotate(-.6deg); }
+  .found ol { padding-inline-start: 1.3rem; margin: 1.2rem 0 1.8rem; display: grid; gap: .8rem; font-size: 1.2rem; }
+  .call { display: inline-block; font-size: 1.9rem; text-decoration: none; border-bottom: 2px solid var(--high); color: var(--high); padding: .1rem 0; margin-bottom: .6rem; }
   .call:hover { border-bottom-width: 3px; }
-  .loc { font-family: var(--script); color: var(--hand); font-size: 1.15rem; margin: .4rem 0 0; min-height: 1.5em; }
-  .install { margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-  .install p { margin: .3rem 0; }
+  .loc { font-family: var(--script); color: var(--hand); font-size: 1.2rem; margin: .6rem 0 0; min-height: 1.5em; }
+  details { margin-top: 1.5rem; }
+  summary { cursor: pointer; font-style: italic; min-height: 44px; display: flex; align-items: center; gap: .5rem; width: fit-content; list-style: none; border-bottom: 1px solid var(--line); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-style: normal; }
+  details[open] > summary::after { content: "\2212"; }
+  summary:hover { border-bottom-color: var(--ink); }
+  details > .week, details > p { margin-top: 1rem; }
+  .install p { margin: 0 0 .5rem; max-width: 56ch; }
+  fieldset { border: 0; padding: 0; margin: 0 0 2.25rem; min-width: 0; }
+  legend { padding: 0; font-size: 1.3rem; margin-bottom: .4rem; }
+  .opts { border-top: 1px solid var(--line); }
+  .opt { display: flex; align-items: center; gap: .9rem; min-height: 52px; padding: .3rem .25rem; border-bottom: 1px solid var(--hair); cursor: pointer; }
+  .opt input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--hand); flex: none; }
+  .btn { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: .7rem 1.6rem; min-height: 52px; font-size: 1.2rem; cursor: pointer; margin-inline-end: 1.25rem; }
+  .btn:hover { background: var(--hand); border-color: var(--hand); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .fine { font-style: italic; color: var(--ink-soft); font-size: .98rem; max-width: 56ch; margin: 1rem 0 0; }
   .msg { font-style: italic; color: var(--ink-soft); padding: .8rem 0; }
   .err { color: var(--high); }
   .msg button { background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; }
-  footer { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; font-style: italic; font-size: .92rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  footer { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+  footer p { margin: 0 0 1rem; max-width: 62ch; }
+  footer details { margin: 0 0 1.5rem; }
+  .mark { display: flex; align-items: center; gap: .9rem; margin: 0 0 2rem; color: var(--ink); font-size: 1.6rem; line-height: 1.1; }
+  .mark small { display: block; font-family: var(--script); color: var(--hand); font-size: 1.05rem; }
   .skeleton { height: 3rem; border-bottom: 1px solid var(--hair); }
   .sos { position: fixed; z-index: 3; bottom: max(1rem, env(safe-area-inset-bottom)); inset-inline-end: 1rem; display: flex; align-items: center; gap: .6rem; min-height: 56px; padding: .6rem 1.4rem; background: var(--high); color: var(--paper); text-decoration: none; font: 500 1.25rem/1.2 var(--serif); box-shadow: 0 4px 10px -4px rgba(40, 20, 10, .5); }
   .sos .lead { font-style: italic; font-weight: 400; font-size: 1rem; opacity: .92; }
@@ -210,14 +222,11 @@
     <div class="row">
       <div class="modes" role="group" aria-label="Which days to show">
         <button type="button" id="mode-week" aria-pressed="true" data-t="modeWeek">This week</button>
-        <button type="button" id="mode-past" aria-pressed="false" data-t="modePast">The January 2025 cold spell</button>
+        <button type="button" id="mode-past" aria-pressed="false" data-t="modePast">January 2025</button>
       </div>
-      <span class="near">
-        <button type="button" class="link" id="near" data-t="nearBtn">Which stretch is nearest me?</button>
-        <a class="link" href="#found" data-t="foundBtn">Found a turtle?</a>
-      </span>
+      <div class="modes"><button type="button" id="near" data-t="nearBtn">Nearest to me</button></div>
     </div>
-    <p class="hint"><span id="hint" data-t="hint">Tap a place on the chart, or pick a day.</span> <span class="near-out" id="near-out" aria-live="polite"></span></p>
+    <p class="hint"><span id="hint" data-t="hint">Tap a place on the chart, or pick a day.</span> <span id="near-out" aria-live="polite"></span></p>
   </div>
   <article class="card" id="card" hidden aria-live="polite"></article>
   <p class="caption" id="caption" data-t="painting">The sea is being painted… A sketch chart, not for navigation.</p>
@@ -225,19 +234,19 @@
 
 <main class="log" id="log">
   <section class="reveal" aria-labelledby="h-week">
-    <h2 id="h-week" data-t="weekH">This week, worst stretch of coast each day</h2>
-    <p class="note-hand" data-t="weekSub">Risk rises when the sea cools fast, the water is cold for the Gulf, and strong wind blows toward the shore.</p>
+    <h2 id="h-week" data-t="weekH">This week</h2>
+    <p class="note-hand" data-t="weekSub">The worst stretch of coast each day. Risk rises when the sea cools fast, the water is cold for the Gulf, and strong wind blows toward the shore.</p>
     <div id="week" class="week" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
   </section>
 
-  <div class="split">
-    <section class="reveal" aria-labelledby="h-places">
-      <h2 id="h-places" data-t="placesH">Where to look first today</h2>
-      <p class="note-hand" data-t="placesSub">Highest risk first, then where the most tracked turtles live.</p>
-      <ol id="places" class="places" aria-live="polite"><li class="skeleton"></li></ol>
-    </section>
+  <section class="reveal" aria-labelledby="h-places">
+    <h2 id="h-places" data-t="placesH">Where to look first today</h2>
+    <p class="note-hand" data-t="placesSub">Highest risk first, then where the most tracked turtles live.</p>
+    <ol id="places" class="places" aria-live="polite"><li class="skeleton"></li></ol>
+  </section>
 
-    <section id="found" class="found reveal" aria-labelledby="h-found" tabindex="-1">
+  <section id="found" class="found reveal" aria-labelledby="h-found" tabindex="-1">
+    <div class="pin">
       <h2 id="h-found" data-t="foundH">Found a weak or stranded turtle?</h2>
       <ol>
         <li data-t="s1">Keep your distance. Handling it can make injuries worse.</li>
@@ -248,14 +257,40 @@
       <a class="call" href="tel:800555" data-t="call">Call 800555</a><br>
       <button id="where" class="link" type="button" data-t="whereBtn">Show my location to read out</button>
       <p class="loc" id="loc" aria-live="polite"></p>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <section class="reveal" aria-labelledby="h-past">
     <h2 id="h-past" data-t="pastH">Test it on a real cold spell: January 2025</h2>
     <p class="lede" data-t="pastSub">Around 20 to 22 January 2025, high winds and cold water washed turtles ashore on UAE beaches (Khaleej Times, 22 Jan 2025). This is what Bard would have shown for the Al Dhafra coast.</p>
     <p><button type="button" class="link" id="replay" data-t="replayBtn">Replay it on the chart</button></p>
-    <div id="past" class="week" aria-live="polite"><div class="skeleton"></div></div>
+    <details>
+      <summary data-t="pastAll">Read it day by day</summary>
+      <div id="past" class="week" aria-live="polite"><div class="skeleton"></div></div>
+    </details>
+  </section>
+
+  <section class="reveal" id="alerts" aria-labelledby="h-alerts">
+    <h2 id="h-alerts" data-t="alertsH">Get a warning on your phone</h2>
+    <p class="note-hand" data-t="alertsSub">One notification on the morning of an alert day, only for the stretches you choose.</p>
+    <form id="alert-form">
+      <fieldset>
+        <legend data-t="alertsPlaces">Which stretches of coast?</legend>
+        <div class="opts" id="alert-places"></div>
+        <p><button type="button" class="link" id="alert-near" data-t="alertsNear">Tick the ones near me</button></p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="alertsWhen">On which days?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="level" value="watch" checked><span data-t="lvBoth">Stay alert and High alert days</span></label>
+          <label class="opt"><input type="radio" name="level" value="high"><span data-t="lvHigh">High alert days only</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn" id="alert-on" data-t="alertsOn">Turn on alerts</button>
+      <button type="button" class="link" id="alert-off" hidden data-t="alertsOff">Turn off alerts</button>
+      <p class="loc" id="alert-status" role="status"></p>
+      <p class="fine" data-t="alertsPriv">Bard keeps only the stretches you chose, your language, and this phone's notification address. Your location never leaves your phone.</p>
+    </form>
   </section>
 
   <section class="install reveal" aria-labelledby="h-install">
@@ -267,7 +302,11 @@
 </main>
 
 <footer>
-  <p data-t="how"></p>
+  <p class="mark"><img src="icons/icon.svg" alt="" width="52" height="52"><span><span data-t="brand">Bard</span><small data-t="tagline">Cold-stun turtle alerts for the Al Dhafra coast</small></span></p>
+  <details>
+    <summary data-t="howH">How the risk is worked out</summary>
+    <p data-t="how"></p>
+  </details>
   <p data-t="data"></p>
 </footer>
 
@@ -277,30 +316,52 @@
 Object.assign(T.en, {
   skip: 'Skip to the forecast', chartTitle: 'Sketch chart of the Al Dhafra coast. Each mark is a stretch of coast; tap one for its forecast.',
   painting: 'The sea is being painted… A sketch chart, not for navigation.', painted: 'A sketch chart of the Al Dhafra coast, not for navigation.',
-  sea: 'Arabian Gulf', modeWeek: 'This week', modePast: 'The January 2025 cold spell',
-  hint: 'Tap a place on the chart, or pick a day.', nearBtn: 'Which stretch is nearest me?',
+  sea: 'Arabian Gulf', modeWeek: 'This week', modePast: 'January 2025',
+  hint: 'Tap a place on the chart, or pick a day.', nearBtn: 'Nearest to me',
   nearWait: 'Finding you…', nearNo: 'Location is off, so pick a place on the chart instead.',
   nearIs: (p, km) => `Nearest: ${p}, about ${km} km away.`,
   close: 'Close', seaT: 'Sea', windT: 'Wind', turtlesT: 'Tracked turtles',
   from: (d) => `from the ${d}`, dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'],
   offline: (w) => `You're offline. Showing the forecast saved ${w}.`, offlineNone: 'You’re offline and no forecast has been saved yet. The rescue steps and the Call 800555 button still work.',
-  mapWord: { watch: 'Stay alert', high: 'High alert' }, toNight: 'Night chart', toDay: 'Day chart',
-  on: (d) => `on ${d}`, todayLower: 'today', replayBtn: 'Replay it on the chart',
+  toNight: 'Night chart', toDay: 'Day chart',
+  on: (d) => `on ${d}`, todayLower: 'today', replayBtn: 'Replay it on the chart', pastAll: 'Read it day by day',
+  alertsH: 'Get a warning on your phone', alertsSub: 'One notification on the morning of an alert day, only for the stretches you choose.',
+  alertsPlaces: 'Which stretches of coast?', alertsNear: 'Tick the ones near me', alertsWhen: 'On which days?',
+  lvBoth: 'Stay alert and High alert days', lvHigh: 'High alert days only',
+  alertsOn: 'Turn on alerts', alertsSave: 'Save changes', alertsOff: 'Turn off alerts',
+  alertsPriv: 'Bard keeps only the stretches you chose, your language, and this phone’s notification address. Your location never leaves your phone.',
+  stWait: 'Turning on…', stOn: 'Alerts are on. A test notification is on its way.', stOnQuiet: 'Alerts are on for this phone.', stOff: 'Alerts are off.',
+  stPick: 'Tick at least one stretch of coast.', stDenied: 'Notifications are blocked for this site. Allow them in your browser settings, then try again.',
+  stNo: 'This browser cannot receive alerts here. On iPhone: add Bard to your Home Screen first, open it from there, then turn on alerts.',
+  stErr: 'Could not reach the alert service. Try again in a moment.',
+  stPrivate: 'This window cannot receive notifications. Private windows never can: open Bard in a normal window and try again.',
+  howH: 'How the risk is worked out', tagline: 'Cold-stun turtle alerts for the Al Dhafra coast',
   installH: 'Keep Bard on your phone', installSub: 'It works like an app: its own icon, full screen, and the last forecast stays readable without signal.',
   installBtn: 'Install Bard', installHow: 'On iPhone: tap Share, then Add to Home Screen. On Android: open the browser menu, then Install app.',
 });
 Object.assign(T.ar, {
   skip: 'انتقل إلى التوقعات', chartTitle: 'خريطة تقريبية لساحل الظفرة. كل علامة جزء من الساحل؛ اضغط عليها لترى توقعاته.',
   painting: 'البحر قيد الرسم… خريطة تقريبية، لا تصلح للملاحة.', painted: 'خريطة تقريبية لساحل الظفرة، لا تصلح للملاحة.',
-  sea: 'الخليج العربي', modeWeek: 'هذا الأسبوع', modePast: 'موجة برد يناير 2025',
-  hint: 'اضغط على مكان في الخريطة، أو اختر يومًا.', nearBtn: 'ما أقرب جزء من الساحل إليّ؟',
+  sea: 'الخليج العربي', modeWeek: 'هذا الأسبوع', modePast: 'يناير 2025',
+  hint: 'اضغط على مكان في الخريطة، أو اختر يومًا.', nearBtn: 'الأقرب إليّ',
   nearWait: 'جارٍ تحديد موقعك…', nearNo: 'خدمة الموقع مغلقة، فاختر مكانًا من الخريطة بدلًا من ذلك.',
   nearIs: (p, km) => `الأقرب: ${p}، على بعد ${km} كم تقريبًا.`,
   close: 'إغلاق', seaT: 'البحر', windT: 'الرياح', turtlesT: 'سلاحف متتبَّعة',
   from: (d) => `من ${d}`, dirs: ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'],
   offline: (w) => `أنت غير متصل. تُعرض التوقعات المحفوظة ${w}.`, offlineNone: 'أنت غير متصل ولم تُحفظ أي توقعات بعد. خطوات الإنقاذ وزر الاتصال بـ 800555 ما زالت تعمل.',
-  mapWord: { watch: 'ابقَ متيقظًا', high: 'تنبيه مرتفع' }, toNight: 'خريطة ليلية', toDay: 'خريطة نهارية',
-  on: (d) => `يوم ${d}`, todayLower: 'اليوم', replayBtn: 'أعد عرضها على الخريطة',
+  toNight: 'خريطة ليلية', toDay: 'خريطة نهارية',
+  on: (d) => `يوم ${d}`, todayLower: 'اليوم', replayBtn: 'أعد عرضها على الخريطة', pastAll: 'اقرأها يومًا بيوم',
+  alertsH: 'تنبيه على هاتفك', alertsSub: 'إشعار واحد صباح يوم التنبيه، فقط للأجزاء التي تختارها من الساحل.',
+  alertsPlaces: 'أي أجزاء من الساحل؟', alertsNear: 'اختر الأجزاء القريبة مني', alertsWhen: 'في أي أيام؟',
+  lvBoth: 'أيام «ابقَ متيقظًا» و«تنبيه مرتفع»', lvHigh: 'أيام «تنبيه مرتفع» فقط',
+  alertsOn: 'فعّل التنبيهات', alertsSave: 'احفظ التغييرات', alertsOff: 'أوقف التنبيهات',
+  alertsPriv: 'يحتفظ «برد» فقط بالأجزاء التي اخترتها ولغتك وعنوان الإشعارات لهذا الهاتف. موقعك لا يغادر هاتفك.',
+  stWait: 'جارٍ التفعيل…', stOn: 'التنبيهات مفعّلة. إشعار تجريبي في طريقه إليك.', stOnQuiet: 'التنبيهات مفعّلة لهذا الهاتف.', stOff: 'التنبيهات متوقفة.',
+  stPick: 'اختر جزءًا واحدًا على الأقل من الساحل.', stDenied: 'الإشعارات محظورة لهذا الموقع. اسمح بها من إعدادات المتصفح ثم حاول مجددًا.',
+  stNo: 'هذا المتصفح لا يستقبل التنبيهات هنا. على آيفون: أضف «برد» إلى الشاشة الرئيسية أولًا، وافتحه من هناك، ثم فعّل التنبيهات.',
+  stErr: 'تعذّر الوصول إلى خدمة التنبيهات. حاول مجددًا بعد قليل.',
+  stPrivate: 'هذه النافذة لا تستقبل الإشعارات. النوافذ الخاصة لا تستقبلها أبدًا: افتح «برد» في نافذة عادية وحاول مجددًا.',
+  howH: 'كيف يُحسب الخطر', tagline: 'تنبيهات تأثر السلاحف بالبرد على ساحل الظفرة',
   installH: 'احتفظ بـ«برد» على هاتفك', installSub: 'يعمل مثل التطبيق: أيقونة خاصة، وشاشة كاملة، وتبقى آخر توقعات مقروءة من دون إشارة.',
   installBtn: 'ثبّت «برد»', installHow: 'على آيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: افتح قائمة المتصفح ثم «تثبيت التطبيق».',
 });
@@ -309,7 +370,7 @@ Object.assign(T.ar, {
 const NARROW = matchMedia('(max-width: 899px)').matches;
 (function drawChart() {
   const svg = document.getElementById('chart'), NS = 'http://www.w3.org/2000/svg';
-  if (NARROW) svg.setAttribute('viewBox', '170 300 1430 560'); // phones: zoom to the coast
+  if (NARROW) svg.setAttribute('viewBox', '215 290 1120 640'); // phones: zoom to the coast
   const X = (lon) => ((lon - 51.45) / 2.5) * 1600, Y = (lat) => ((25.25 - lat) / 1.5) * 1000;
   const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -352,8 +413,8 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
 
   const LABEL = { sila: [-12, 44, 'end'], yasat: [16, -20, 'start'], dalma: [-18, -18, 'end'], sir_bani_yas: [-20, -20, 'end'], ruwais: [18, 46, 'start'], bu_tinah: [20, -20, 'start'], mirfa: [20, -20, 'start'] };
   // Phones show a cropped chart: keep edge labels inside it
-  Object.assign(LABEL, { sila: [12, 50, 'start'], dalma: [18, -18, 'start'], mirfa: [-20, -24, 'end'] });
-  if (NARROW) LABEL.bu_tinah = [-20, -20, 'end'];
+  Object.assign(LABEL, { sila: [12, 50, 'start'], dalma: [18, -18, 'start'] });
+  if (NARROW) Object.assign(LABEL, { mirfa: [-20, -24, 'end'], bu_tinah: [0, -30, 'middle'] });
   svg.__labels = {};
   PLACES.forEach((p) => {
     const m = el('g', { class: 'mk', 'data-place': p.id, tabindex: 0, role: 'button', transform: `translate(${X(p.lon).toFixed(1)} ${Y(p.lat).toFixed(1)})` });
@@ -363,7 +424,7 @@ const NARROW = matchMedia('(max-width: 899px)').matches;
     el('circle', { class: 'ring', r: 16 }, m);
     el('text', { class: 'sym', 'text-anchor': 'middle', y: 9, 'font-size': 26 }, m); // ✓ ! !! readable without words
     const [lx, ly, anchor] = LABEL[p.id];
-    svg.__labels[p.id] = el('text', { x: lx, y: ly, 'font-size': NARROW ? 46 : 30, 'text-anchor': anchor }, m);
+    svg.__labels[p.id] = el('text', { x: lx, y: ly, 'font-size': NARROW ? 42 : 30, 'text-anchor': anchor }, m);
     m.addEventListener('click', () => select(p.id));
     m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id); } });
   });
@@ -410,13 +471,7 @@ function paint() {
     mk.classList.toggle('sel', S.place === p.id);
     mk.setAttribute('aria-label', `${t.places[p.id]}: ${ll(mk.dataset.l)}`);
     mk.querySelector('title').textContent = `${t.places[p.id]}: ${ll(mk.dataset.l)}`;
-    const lab = $id('chart').__labels[p.id], lv = mk.dataset.l;
-    lab.textContent = t.places[p.id];
-    if (!NARROW && (lv === 'watch' || lv === 'high')) { // the circle mark already says ✓ Low; phones show marks only
-      const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-      ts.setAttribute('class', 'lvl'); ts.setAttribute('data-l', lv); ts.textContent = `  ${t.mapWord[lv]}`;
-      lab.appendChild(ts);
-    }
+    $id('chart').__labels[p.id].textContent = t.places[p.id];
   });
   $id('chart').__sea.textContent = t.sea;
   $id('caption').textContent = t.painted;
@@ -454,15 +509,14 @@ $id('mode-week').onclick = () => setMode('week');
 $id('mode-past').onclick = () => setMode('past');
 $id('replay').onclick = () => { setMode('past'); S.place = 'bu_tinah'; paint(); $id('chart').scrollIntoView({ behavior: 'smooth' }); };
 
-// Nearest stretch to the user (shown on screen only, never sent anywhere)
+// Nearest stretch to the user (worked out on the phone, never sent anywhere)
+const kmFrom = ({ latitude: la, longitude: lo }) => (p) => 6371 * Math.hypot((p.lon - lo) * (Math.PI / 180) * Math.cos(((p.lat + la) / 2) * (Math.PI / 180)), (p.lat - la) * (Math.PI / 180));
 $id('near').onclick = () => {
   const out = $id('near-out'), t = T[lang];
   if (!navigator.geolocation) { out.textContent = t.nearNo; return; }
   out.textContent = t.nearWait;
   navigator.geolocation.getCurrentPosition((pos) => {
-    const { latitude: la, longitude: lo } = pos.coords, r = Math.PI / 180;
-    const km = (p) => 6371 * Math.hypot((p.lon - lo) * r * Math.cos(((p.lat + la) / 2) * r), (p.lat - la) * r);
-    const best = PLACES.reduce((a, b) => (km(a) <= km(b) ? a : b));
+    const km = kmFrom(pos.coords), best = PLACES.reduce((a, b) => (km(a) <= km(b) ? a : b));
     out.textContent = t.nearIs(t.places[best.id], Math.round(km(best)));
     if (S.mode !== 'week') setMode('week');
     S.place = best.id; paint();
@@ -480,6 +534,7 @@ function offlineNote() {
 addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
 window.bardHook = (data) => {
   themeLabel();
+  alertPlaces();
   if (navigator.onLine && data.forecast) localStorage.setItem('bardSaved', Date.now());
   offlineNote();
   S.data = data;
@@ -490,6 +545,60 @@ window.bardHook = (data) => {
 // Sections ink in as they scroll into view
 const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+// Alerts: a push notification on the morning of an alert day, for the stretches the reader ticks
+const AL = { on: false, msg: '', saved: JSON.parse(localStorage.getItem('bardAlerts') || 'null') || { places: [], level: 'watch' } };
+const pushOK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const ticked = () => [...document.querySelectorAll('#alert-places input:checked')].map((i) => i.value);
+function alertPlaces() { // redrawn when the language changes, keeping what is ticked
+  const box = $id('alert-places'), now = box.children.length ? ticked() : AL.saved.places;
+  box.innerHTML = PLACES.map((p) => `<label class="opt"><input type="checkbox" value="${p.id}"${now.includes(p.id) ? ' checked' : ''}><span>${T[lang].places[p.id]}</span></label>`).join('');
+  alertState();
+}
+function alertState(msg) {
+  if (msg !== undefined) AL.msg = msg;
+  const t = T[lang];
+  $id('alert-on').textContent = AL.on ? t.alertsSave : t.alertsOn;
+  $id('alert-on').disabled = !pushOK;
+  $id('alert-off').hidden = !AL.on;
+  $id('alert-status').textContent = !pushOK ? t.stNo : t[AL.msg] || '';
+}
+document.forms['alert-form'].level.value = AL.saved.level;
+$id('alert-near').onclick = () => {
+  if (!navigator.geolocation) return alertState('locNo');
+  alertState('nearWait');
+  navigator.geolocation.getCurrentPosition((pos) => {
+    const km = kmFrom(pos.coords), d = PLACES.map(km), near = Math.min(...d);
+    // the nearest stretch, and any others within 50 km of the reader
+    document.querySelectorAll('#alert-places input').forEach((i, n) => { i.checked = d[n] === near || d[n] <= 50; });
+    alertState('');
+  }, () => alertState('locNo'), { timeout: 15000 });
+};
+$id('alert-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const places = ticked(), level = e.target.level.value;
+  if (!places.length) return alertState('stPick');
+  alertState('stWait');
+  try {
+    if ((await Notification.requestPermission()) !== 'granted') return alertState('stDenied');
+    const reg = await navigator.serviceWorker.ready, { key } = await fetch('api/subscribe').then((r) => r.json());
+    const appKey = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey }).catch(() => null);
+    if (!sub) return alertState('stPrivate');
+    const r = await fetch('api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub, places, level, lang }) });
+    if (!r.ok) throw new Error(r.status);
+    localStorage.setItem('bardAlerts', JSON.stringify(AL.saved = { places, level }));
+    AL.on = true; alertState('stOn');
+  } catch { alertState('stErr'); }
+};
+$id('alert-off').onclick = async () => {
+  try {
+    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if (sub) { await sub.unsubscribe(); await fetch('api/subscribe', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }); }
+    AL.on = false; alertState('stOff');
+  } catch { alertState('stErr'); }
+};
+if (pushOK) navigator.serviceWorker.ready.then((reg) => reg.pushManager.getSubscription()).then((sub) => { if (sub) { AL.on = true; alertState('stOnQuiet'); } }).catch(() => {});
 
 // Install as an app
 let deferred = null;

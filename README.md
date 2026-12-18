@@ -50,7 +50,8 @@ You do not need to be on the coast for any of this.
 
 - **Pick a day.** The ruler under the chart steps through the next 7 days, and every stretch of coast recolours for that day.
 - **Tap a place on the chart.** A note opens with that stretch's risk and the reasons, the sea temperature, the wind and where it comes from, how many tracked turtles live nearby, and its own row for the week.
-- **Which stretch is nearest me?** Uses your phone's location to open the closest stretch. The location stays on your screen and is never sent anywhere.
+- **A warning on your phone.** Tick the stretches you care about (or "Tick the ones near me"), choose Stay alert and High alert days or High alert days only, and turn on alerts. On the morning of an alert day Bard sends one notification naming the stretch, the reasons and the 800555 number, with a heads-up up to two days ahead. On iPhone, add Bard to the Home Screen first. Bard keeps only the stretches, the language and the phone's notification address.
+- **Nearest to me.** Uses your phone's location to open the closest stretch. The location stays on your screen and is never sent anywhere.
 - **Found a turtle?** The red bar at the bottom of every screen calls 800555 in one tap. The steps are the agency's own: keep your distance, do not pull off barnacles, say exactly where you are, and follow their instructions.
 - **Replay a real cold spell.** Switch the chart to January 2025 and step through it day by day.
 - **Read it in Arabic**, use it in dark mode (a night chart), or install it on your phone, where the last forecast stays readable without signal.
@@ -69,6 +70,15 @@ Today is 18 December 2026.
 - `fd3f20f` the results, the evidence table, the round 2 test protocol and the data request (`analysis/RESULTS.md`, `EVIDENCE.md`, `proof/`), and the "How far the score is proven" section below
 
 What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
+
+### Phone alerts: how they are sent
+
+The page is static; three small files under `api/` do the sending on Vercel, with no dependencies (Web Push encryption and VAPID are written against Node's own `crypto`, and checked in `node tests/alerts.js`).
+
+- `api/subscribe.js` stores a phone's choice and sends a confirmation notification straight away.
+- `api/notify.js` runs once a day at 07:00 Gulf time (`vercel.json` cron). It loads the same forecast and the same rules as the page (`js/bard.js`) and sends one notification to each phone whose stretches have an alert. It never sends the same alert twice and forgets phones that have unsubscribed.
+- Setup, once, in the Vercel project: run `node scripts/vapid.js` and add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`; add `CRON_SECRET` (any long random string); add an Upstash Redis store from the Storage tab (it provides `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Then redeploy.
+
 
 Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent.
 
@@ -93,6 +103,7 @@ Plain files. No build step and no keys. Location and installing only work over H
 ```
 python3 -m http.server 8000     # then open http://localhost:8000
 node tests/test.js              # the risk rules, including the January 2025 replay
+node tests/alerts.js            # phone alerts: who is told what, the encryption, the two endpoints
 node scripts/turtle-counts.js occurrence.txt   # rebuild the tracked-turtle counts
 node analysis/fetch.mjs         # download 44 winters of sea temperature and wind (about 10 min)
 node analysis/check.mjs current # run the pre-registered checks (frozen: the rules as registered)
