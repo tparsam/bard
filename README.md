@@ -59,7 +59,14 @@ You do not need to be on the coast for any of this.
 
 ## Where we are
 
-Today is 15 December 2026.
+Today is 18 December 2026.
+
+**Pushed after 15 December.** Everything up to the commit `75f7ac5` was pushed to GitHub on 15 December 2026. These four commits were written on 15 December but pushed on 18 December 2026, and so was this note:
+
+- `0500811` the pre-registration of the checks (`PREREGISTRATION.md`, `analysis/events.csv`)
+- `776f693` the backtest over 44 winters (`analysis/`)
+- `9bb0bd5` the rule change: High alert needs cold water (`js/bard.js`, `js/app.js`, `sw.js`, `tests/test.js`)
+- `fd3f20f` the results, the evidence table, the round 2 test protocol and the data request (`analysis/RESULTS.md`, `EVIDENCE.md`, `proof/`), and the "How far the score is proven" section below
 
 What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay. The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
 
