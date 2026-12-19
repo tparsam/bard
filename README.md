@@ -74,7 +74,7 @@ Today is 18 December 2026.
 
 One commit was both written and pushed on 18 December 2026:
 
-- `7939aa8` phone alerts (`api/`, `tests/alerts.js`, `scripts/vapid.js`, `vercel.json`, `sw.js`), the one-column layout and the cleaner chart (`index.html`, `js/`), and new screenshots
+- `95cbdc2` phone alerts (`api/`, `tests/alerts.js`, `scripts/vapid.js`, `vercel.json`, `sw.js`), the one-column layout and the cleaner chart (`index.html`, `js/`), and new screenshots
 
 The demo video and the scripts that made it (`proof/demo.mp4`, `proof/demo.srt`, `video/`) were also added after 15 December.
 
