@@ -6,9 +6,33 @@ A sea chart of the Al Dhafra coast that warns which days this week are cold and 
 
 **Watch the demo: [video](https://vimeo.com/1256654771?share=copy&fl=sv&fe=ci)** (2 minutes 26 seconds, with captions; [how it was made](video/README.md))
 
+**Pitch deck: [deck/Bard-pitch-deck.pdf](deck/Bard-pitch-deck.pdf)** (8 slides)
+
 Tatweer Hackathon Edition 2, Track 1 (Environment), Al Dhafra, UAE
 
 ![The opening screen: a hand-drawn chart of the Al Dhafra coast, each stretch of coast marked by today's cold-stun risk, with a day ruler underneath](docs/screenshots/opening.jpg)
+
+## For the judges: where to find each criterion
+
+| Criterion | Where to look |
+|---|---|
+| Working MVP | [The live app](https://bard-mu.vercel.app) · [demo video](https://vimeo.com/1256654771) · [what you can try](#what-you-can-try-right-now) · tests: `node tests/test.js`, `node tests/alerts.js` |
+| Problem and fit | [Why we built this](#why-we-built-this) · [who it is for](#who-it-is-for) |
+| Evidence from real users | [Who has tried it](#who-has-tried-it) · [the testers' own answers](proof/user-tests/) |
+| Novelty | [What already exists, and how Bard is different](#what-already-exists-and-how-bard-is-different) |
+| Feasibility and impact | [Who runs it, and what it costs](#who-runs-it-and-what-it-costs) · [how far the score is proven](#how-far-the-score-is-proven) |
+
+Pitch deck: [8 slides](deck/Bard-pitch-deck.pdf). Every number in this README is sourced in [`EVIDENCE.md`](EVIDENCE.md).
+
+## Changes since Milestone 3
+
+Milestone 3 was on 15 December 2026. Since then:
+
+- **Phone alerts.** Tick the stretches you care about and get one notification on the morning of an alert day (`api/`, `tests/alerts.js`).
+- **A simpler page.** One column to scroll, one idea per section, and a cleaner chart.
+- **The score was tested.** The checks were written down first ([`PREREGISTRATION.md`](PREREGISTRATION.md)), then run over 44 winters ([`analysis/RESULTS.md`](analysis/RESULTS.md)).
+- **One rule changed because of that test.** High alert now needs cold water, after the replay found High alerts in warm summer water.
+- **A demo video and a pitch deck** ([`proof/demo.mp4`](proof/demo.mp4), [`deck/`](deck/)), and this guide for judges.
 
 ## Why we built this
 
@@ -19,6 +43,16 @@ Every winter some of them are cold-stunned. Turtles are cold-blooded: when the s
 Abu Dhabi has a strong rescue programme. The agency, The National Aquarium and Yas SeaWorld Research & Rescue saved 287 turtles in the 2024/25 season and more than 1,500 since 2016 ([Khaleej Times, May 2025](https://www.khaleejtimes.com/uae/abu-dhabi-sea-turtles-rescued-released)). Each winter the agency asks the public to report stranded turtles on **800555**.
 
 But a rescue only starts when someone happens to walk past. Nothing tells rangers, volunteers or beach users in advance **which days** are dangerous and **which stretch of coast** to check first. Al Dhafra's coast is long and quiet, so that matters most there. Bard fills that gap.
+
+## What already exists, and how Bard is different
+
+| What exists | What it does | What it leaves open |
+|---|---|---|
+| The 800555 line and Abu Dhabi's rescue programme (Environment Agency, The National Aquarium, Yas SeaWorld) | Rescues and treats turtles that people report | Nobody knows in advance which days or beaches to check |
+| Marine weather forecasts | Give sea temperature and wind for the Gulf | They are not read for turtles, and do not name a beach or an action |
+| Cold-stun research from the Atlantic | Uses a fixed trigger: water below about 10 °C (Griffin et al. 2019) | Gulf water never gets that cold, so the rule cannot be copied here |
+
+**New in Bard:** a cold-stun forecast made for the Gulf (sudden cooling and onshore wind, not a fixed temperature), turned into a day, a beach, a phone alert and a number to call. We found no other tool that does this for the Gulf.
 
 ## Who it is for
 
@@ -75,6 +109,15 @@ The page is static; three small files under `api/` do the sending on Vercel, wit
 
 Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent. 
 
+## Who runs it, and what it costs
+
+- **Who runs it:** nobody has to, day to day. The page reads the forecast when it is opened, and one scheduled job sends the alerts every morning at 07:00 Gulf time.
+- **What it costs:** the sea-temperature and wind data are free and open (Open-Meteo, CC BY 4.0). The page is static files, and the alert job is three small files with no dependencies.
+- **Upkeep:** no accounts for users, nothing to install, no keys for the page. If a threshold needs changing, it is one line in [`js/bard.js`](js/bard.js), covered by tests.
+- **Handing it over:** a rescue group or an agency can run its own copy from this repository. The one-time setup is in [Phone alerts: how they are sent](#phone-alerts-how-they-are-sent).
+- **Who benefits:** rangers and volunteer groups who patrol the coast, campers and fishermen who use it, the rescue centres, and the turtles.
+- **Other coasts:** the seven stretches are a short list of coordinates in [`js/bard.js`](js/bard.js). Adding a stretch of the Gulf coast means adding a point.
+
 ## How far the score is proven
 
 We tested the score the way a scientist would, and wrote down what it had to show **before** running anything: [`PREREGISTRATION.md`](PREREGISTRATION.md). The plan as first written is frozen at the git tag `prereg-2026-12-15`. The results so far are in [`analysis/RESULTS.md`](analysis/RESULTS.md). Every number in this README is labelled and sourced in [`EVIDENCE.md`](EVIDENCE.md).
@@ -117,6 +160,7 @@ scripts/              turtle-counts.js rebuilds the tracked-turtle counts; vapid
 docs/                 DESIGN.md (the look) and the screenshots in this README
 proof/user-tests/     tester feedback (roles only) and the round 2 protocol
 proof/demo.mp4        the demo video, with its captions in demo.srt
+deck/                 the pitch deck: Bard-pitch-deck.pdf (8 slides) and its source, index.html
 video/                the scripts that made the demo video, and what in it is real
 analysis/             the checks of the score: data download, checks, events, RESULTS.md
 PREREGISTRATION.md    what the checks had to show, written before running them

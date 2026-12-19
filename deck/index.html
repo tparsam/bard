@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Bard: pitch deck</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=La+Belle+Aurore&family=Aref+Ruqaa&display=swap" rel="stylesheet">
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--paper:#efe5cd;--paper2:#e6d9bb;--ink:#2a221a;--soft:#5b4b3a;--hand:#27486b;--sepia:#7a5532;--high:#a32f26;--watch:#a04e00;--low:#7a6200;--hair:rgba(60,44,28,.28)}
+*{box-sizing:border-box;margin:0}
+body{background:#d8cdb2;font-family:'EB Garamond',serif;color:var(--ink)}
+.s{width:1920px;height:1080px;background:var(--paper);padding:92px 120px 84px;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(0deg,transparent 0 17px,rgba(60,44,28,.07) 17px 18px)}
+.n{position:absolute;right:120px;bottom:44px;font-size:24px;color:var(--soft);font-style:italic}
+.k{font-family:'La Belle Aurore',cursive;color:var(--hand);font-size:44px;line-height:1.2}
+h1{font-weight:500;font-size:88px;line-height:1.04;letter-spacing:-.01em;margin-top:10px;max-width:1500px}
+p,li{font-size:38px;line-height:1.32}
+ul{list-style:none;padding:0;margin-top:34px}
+li{padding:16px 0 16px 44px;border-top:1px solid var(--hair);position:relative}
+li:before{content:'';position:absolute;left:6px;top:36px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--sepia)}
+b{font-weight:500;color:var(--high)}
+.row{display:flex;gap:70px;flex:1;margin-top:26px;min-height:0}
+.col{flex:1;min-width:0}
+.big{font-size:150px;line-height:.95;font-weight:500;letter-spacing:-.03em}
+.big small{font-size:70px}
+.cap{font-size:30px;line-height:1.28;color:var(--soft);margin-top:8px}
+img{display:block;max-width:100%;max-height:100%;border:1px solid var(--hair);box-shadow:0 10px 30px rgba(42,34,26,.18)}
+.shot{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+table{border-collapse:collapse;width:100%;margin-top:30px;font-size:33px;line-height:1.25}
+td,th{border-top:1px solid var(--hair);padding:15px 16px 15px 0;text-align:left;vertical-align:top;font-weight:400}
+th{font-style:italic;color:var(--soft);font-size:28px}
+.lv{font-variant:small-caps;letter-spacing:.04em}
+.t{justify-content:center}
+.ar{font-family:'Aref Ruqaa',serif;color:var(--sepia)}
+.foot{font-size:27px;color:var(--soft);font-style:italic;margin-top:auto;padding-top:18px}
+</style>
+
+<section class="s t">
+  <div style="display:flex;align-items:baseline;gap:70px"><h1 style="font-size:300px;margin:0">Bard</h1><div class="ar" style="font-size:220px">برد</div></div>
+  <p class="k" style="font-size:62px;margin-top:10px">Know the cold days, before the turtles wash ashore.</p>
+  <p style="margin-top:56px;font-size:44px;max-width:1400px">Cold-stun turtle alerts for the Al Dhafra coast: which days are dangerous, which beach to check first, and the rescue number one tap away.</p>
+  <p class="cap" style="margin-top:44px;font-size:34px">Tatweer Hackathon Edition 2 · Track 1: Environment · Team arrow_root (Tanvi Parsam)<br>Live: bard-mu.vercel.app · Code: github.com/tparsam/bard · Video: vimeo.com/1256654771</p>
+  <div class="n">1</div>
+</section>
+
+<section class="s">
+  <p class="k">What we protect, and what threatens it</p>
+  <h1>A cold snap can stun a sea turtle. It lives only if someone finds it.</h1>
+  <div class="row">
+    <div class="col"><div class="big">5,500</div><p class="cap">sea turtles in Abu Dhabi waters, most of them off Al Dhafra, between Bu Tinah and Al Yasat</p></div>
+    <div class="col"><div class="big" style="color:var(--high)">300<small>+</small></div><p class="cap">found cold-stunned on Abu Dhabi beaches each year. When the sea cools fast and strong wind blows, they are too weak to swim and wash ashore</p></div>
+    <div class="col"><div class="big" style="color:var(--hand)">0</div><p class="cap">warnings in advance. A rescue starts only when someone happens to walk past and calls 800555. Al Dhafra's coast is long and quiet</p></div>
+  </div>
+  <p class="foot">Sources: The National, 25 Feb 2021; Gulf News (WAM), 1 Apr 2022; Environment Agency Abu Dhabi. Every number is listed in EVIDENCE.md.</p>
+  <div class="n">2</div>
+</section>
+
+<section class="s">
+  <p class="k">What we built</p>
+  <h1 style="font-size:76px">A sea chart that says which days, and which beach</h1>
+  <div class="row">
+    <div class="col" style="flex:1.05">
+      <ul style="margin-top:0">
+        <li>Seven stretches of the Al Dhafra coast, each marked <span class="lv" style="color:var(--low)">✓ Low</span>, <span class="lv" style="color:var(--watch)">! Stay alert</span> or <span class="lv" style="color:var(--high)">!! High alert</span>, for the next 7 days</li>
+        <li><b>Where to look first:</b> ranked by risk, then by how many satellite-tracked turtles live nearby</li>
+        <li><b>Phone alerts:</b> tick your stretches and get one notification on the morning of an alert day</li>
+        <li><b>Found a turtle?</b> The Environment Agency's steps, and one tap calls 800555</li>
+        <li>English and Arabic, day and night chart, installs on a phone, works offline</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="../docs/screenshots/opening.jpg" alt="The Bard chart of the Al Dhafra coast"></div>
+  </div>
+  <div class="n">3</div>
+</section>
+
+<section class="s">
+  <p class="k">How it works</p>
+  <h1 style="font-size:76px">Three warning signs, scored every day from the live forecast</h1>
+  <div class="row">
+    <div class="col" style="flex:1.25">
+      <table>
+        <tr><th>Sign</th><th>1 point</th><th>2 points</th></tr>
+        <tr><td>The sea cooling, below the warmest of the 4 days before</td><td>0.5 °C</td><td>1.0 °C</td></tr>
+        <tr><td>Cold water for the Gulf</td><td>21 °C or less</td><td>19 °C or less</td></tr>
+        <tr><td>Strong wind blowing ashore</td><td>28 km/h</td><td>38 km/h</td></tr>
+      </table>
+      <p style="margin-top:30px">0 to 1 points is Low, 2 to 3 is Stay alert, 4 or more is <b>High alert</b>, and only when the water is cold.</p>
+      <p class="cap" style="margin-top:22px">Sea temperature and wind: Open-Meteo. Turtle locations: 51 tracked turtles, Gulf Green Turtle Project. A job runs every day at 07:00 Gulf time with the same rules as the page, and sends the alerts.</p>
+    </div>
+    <div class="shot" style="flex:.8"><img src="../docs/screenshots/place-card.jpg" alt="A stretch of coast opened on the chart"></div>
+  </div>
+  <div class="n">4</div>
+</section>
+
+<section class="s">
+  <p class="k">What already exists, and what is new</p>
+  <h1 style="font-size:76px">Today's tools start after a turtle is found. Bard starts before.</h1>
+  <table>
+    <tr><th style="width:36%">What exists</th><th style="width:32%">What it does</th><th>What it leaves open</th></tr>
+    <tr><td>The 800555 line and Abu Dhabi's rescue programme (Environment Agency, The National Aquarium, Yas SeaWorld)</td><td>Rescues and treats turtles that people report: 287 in the 2024/25 season</td><td>Nobody knows in advance which days or beaches to check</td></tr>
+    <tr><td>Marine weather forecasts</td><td>Give sea temperature and wind for the Gulf</td><td>They are not read for turtles, and do not name a beach or an action</td></tr>
+    <tr><td>Cold-stun research from the Atlantic</td><td>Uses a fixed trigger: water below about 10 °C</td><td>Gulf water never gets that cold, so the rule cannot be copied here</td></tr>
+  </table>
+  <p style="margin-top:34px"><b>New in Bard:</b> a cold-stun forecast made for the Gulf (sudden cooling and onshore wind, not a fixed temperature), turned into a day, a beach, a phone alert and a number to call. We found no other tool that does this for the Gulf.</p>
+  <div class="n">5</div>
+</section>
+
+<section class="s">
+  <p class="k">Proof</p>
+  <h1 style="font-size:76px">Tested like an experiment: the plan was written down first</h1>
+  <div class="row">
+    <div class="col"><div class="big">44</div><p class="cap">winters replayed, 1982 to 2026, on NOAA satellite sea temperature and ERA5 wind</p></div>
+    <div class="col"><div class="big" style="color:var(--low)">95<small> %</small></div><p class="cap">of winter days: the alert level forecast one day ahead matched what happened (92 % three days ahead)</p></div>
+    <div class="col"><div class="big" style="color:var(--high)">22 Jan</div><p class="cap">2025: Bard puts Bu Tinah on High alert, after four days of Stay alert, in the week turtles were reported washing ashore</p></div>
+  </div>
+  <ul style="margin-top:10px">
+    <li><b>The test caught a flaw, and we fixed it:</b> High alerts in warm summer water. High now needs cold water</li>
+    <li><b>Two people tested it:</b> a beach visitor and a camper on this coast. Both picked the right day and went straight to Call 800555</li>
+  </ul>
+  <div class="n">6</div>
+</section>
+
+<section class="s">
+  <p class="k">Impact on Al Dhafra</p>
+  <h1 style="font-size:76px">Who benefits, and how</h1>
+  <div class="row">
+    <div class="col" style="flex:1.1">
+      <ul style="margin-top:0">
+        <li><b>Rangers and volunteer groups</b> can patrol only part of a long coast. Bard tells them which days to go out and where to start</li>
+        <li><b>Campers, fishermen and beach visitors</b> get a warning on risky days, and know exactly what to do</li>
+        <li><b>The turtles:</b> a stunned turtle found sooner is a turtle that can be saved. Bu Tinah and Marawah alone have 36 tracked turtles nearby</li>
+        <li><b>The rescue centres</b> can prepare before a cold spell, not after</li>
+      </ul>
+    </div>
+    <div class="shot" style="flex:.9;gap:26px"><img src="../docs/screenshots/phone-chart.jpg" alt="Bard on a phone" style="max-width:31%"><img src="../docs/screenshots/phone-found.jpg" alt="The rescue steps on a phone" style="max-width:31%"><img src="../docs/screenshots/phone-arabic.jpg" alt="Bard in Arabic" style="max-width:31%"></div>
+  </div>
+  <div class="n">7</div>
+</section>
+
+<section class="s">
+  <p class="k">Sustainability, and what comes next</p>
+  <h1 style="font-size:76px">It already runs by itself, for free</h1>
+  <div class="row">
+    <div class="col">
+      <ul style="margin-top:0">
+        <li><b>Cost:</b> the data is free and open, and the app and its daily alert job run on free hosting tiers</li>
+        <li><b>Upkeep:</b> no servers to manage, no accounts for users, nothing to install. The forecast and the alerts update on their own every day</li>
+        <li><b>Open source,</b> with tests for the rules and the alerts, so anyone can check it or take it over</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ul style="margin-top:0">
+        <li><b>Next:</b> test High alert days against the rescue centres' daily intake counts. The test is already written</li>
+        <li><b>Then:</b> a pilot with rangers and volunteers through this winter</li>
+        <li><b>After that:</b> the same method for the rest of the Gulf coast, by adding forecast points</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">AI tools used: Claude (Anthropic), for research, code, tests and drafting. Bard is not an Environment Agency service. For any stranded turtle, call 800555.</p>
+  <div class="n">8</div>
+</section>
+</html>
