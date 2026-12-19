@@ -29,7 +29,7 @@ Links to every article are in [`analysis/events.csv`](analysis/events.csv) and t
 |---|---|---|---|---|
 | 9 | Tracked turtles in the data | 51 turtles, 7,783 positions | measured | `node scripts/turtle-counts.js occurrence.txt` (OBIS-SEAMAP dataset 2069) |
 | 10 | Tracked turtles within 30 km of each stretch | Bu Tinah 36, Al Mirfa 17, Ruwais 13, Sir Bani Yas 9, Dalma 5, Al Yasat 2, Al Sila 2 | measured | same command |
-| 11 | The score: thresholds 0.5/1.0 °C cooling, 21/19 °C, 28/38 km/h onshore | as listed | **assumed**, set by hand on one event (see RESULTS.md) | [`js/bard.js`](js/bard.js); `node tests/test.js` |
+| 11 | The score: thresholds 0.5/1.0 °C cooling, 21/19 °C, 28/38 km/h onshore | as listed | **assumed** (see RESULTS.md) | [`js/bard.js`](js/bard.js); `node tests/test.js` |
 | 12 | High only with cold water | rule | modelled; added 16 Dec 2026 after the backtest found High days in 30 °C water | RESULTS.md, change 1 |
 
 ## The checks
