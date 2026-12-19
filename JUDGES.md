@@ -18,7 +18,7 @@ Two minutes on the live app, from anywhere:
 
 1. Open https://bard-mu.vercel.app. The chart colours seven stretches of coast by today's risk, from the live forecast.
 2. Step through the day ruler under the chart. Every stretch recolours for that day.
-3. Tap a stretch. Its note shows the level, the reasons, the sea temperature, the wind and the tracked turtles nearby.
+3. Tap a stretch. Its note shows the level, the reasons, the sea temperature, the wind and how many of the 51 tagged turtles lived nearby.
 4. Switch the chart to **January 2025** and step to 22 January. Bu Tinah and Marawah turns **!! High alert**, on the days turtles were reported washing ashore.
 5. Press **Found a turtle?** The four steps and the Call 800555 bar appear.
 6. Switch to Arabic, and to the night chart.
@@ -40,16 +40,17 @@ flowchart TD
   OM["Open-Meteo Marine API<br/>daily minimum sea temperature"] --> LOAD
   OW["Open-Meteo Forecast API<br/>daily maximum wind and its direction"] --> LOAD
   AR["Open-Meteo Archive API<br/>January 2025 wind, for the replay"] --> LOAD
-  TR["Gulf Green Turtle Project tracks<br/>51 turtles, 7,783 positions"] -->|"scripts/turtle-counts.js, run once"| PL
+  TR["A sample of 51 satellite-tagged turtles, 2016 to 2019<br/>shows where turtles tend to live<br/>NOT used for the warning"] -->|"counted once per stretch"| RANK
 
   subgraph RULES["js/bard.js: one file, used by the page and by the alert server"]
-    PL["PLACES: 7 stretches, each with a forecast point and a turtle count"]
-    LOAD["load(): one request per API for all 7 stretches"]
-    SCORE["score(): points for cooling, cold water and onshore wind,<br/>then a level: Low, Stay alert or High"]
-    PL --> LOAD --> SCORE
+    LOAD["load(): the forecast at the 7 stretches of coast"]
+    SCORE["score(): THE WARNING, from weather only<br/>cooling, cold water, onshore wind<br/>Low, Stay alert or High<br/>covers every turtle on this coast"]
+    RANK["rank(): where to look first<br/>highest risk first, then where more turtles live"]
+    LOAD --> SCORE --> RANK
   end
 
-  SCORE --> PAGE["index.html and js/app.js<br/>chart, day ruler, where to look first, English and Arabic"]
+  SCORE --> PAGE["index.html and js/app.js<br/>chart, day ruler, English and Arabic"]
+  RANK --> PAGE
   PAGE --> SW["sw.js<br/>keeps the page and the last forecast for use offline"]
   PAGE -->|"a phone ticks its stretches"| SUB["api/subscribe.js"]
   SUB --> KV[("Upstash Redis<br/>one record per phone")]
@@ -61,6 +62,10 @@ flowchart TD
   PHONE --> CALL
 ```
 
+**Bard is for every sea turtle on this coast, not for 51 of them.** The warning (`score()`) reads only the sea temperature and the wind. No turtle data goes into it, so it holds for any turtle in the water, of any species, tagged or not.
+
+The 51 turtles are a sample. Researchers fitted 51 green turtles with satellite tags between 2016 and 2019, and their tracks show where turtles tend to live. Bard uses them for one thing: when two stretches have the same risk, the one where more of the tagged turtles lived is listed first under "Where to look first". Abu Dhabi's waters hold about 5,500 turtles.
+
 The page and the alert server both load `js/bard.js`. There is one copy of the rules, so the notification can never disagree with the chart.
 
 ### How the data is structured
@@ -71,7 +76,7 @@ Bard has no database of its own apart from the list of phones that asked for ale
 
 ```js
 { id: 'bu_tinah', lat: 24.62, lon: 53.04,   // the forecast point, at sea
-  turtles: 36,                               // distinct tracked turtles within 30 km
+  turtles: 36,                               // of the 51 tagged turtles, how many lived within 30 km (orders the list only)
   en: 'Bu Tinah and Marawah', ar: 'بوطينة ومروح' }
 ```
 
@@ -147,7 +152,7 @@ node analysis/check.mjs frozen    # the same checks, with the rules as pre-regis
 | What is new | Where to see it |
 |---|---|
 | **A cold-stun rule made for the Gulf.** Atlantic research uses a fixed trigger, water below about 10 °C. Gulf water never gets that cold, so Bard scores sudden cooling, water that is cold for the Gulf, and wind blowing ashore | `RULES`, `onshore()` and `score()` in [`js/bard.js`](js/bard.js), lines 6 to 34; sources in [`analysis/RESULTS.md`](analysis/RESULTS.md#where-the-thresholds-come-from) |
-| **A forecast turned into a day, a beach and an action.** Risk ranked by stretch, then by how many tracked turtles live nearby | `rank()` and `PLACES` in [`js/bard.js`](js/bard.js); "Where to look first" on the live app |
+| **A forecast turned into a day, a beach and an action.** Risk ranked by stretch, then by where more turtles live (from a sample of 51 tagged turtles) | `rank()` and `PLACES` in [`js/bard.js`](js/bard.js); "Where to look first" on the live app |
 | **A warning that comes to you.** One notification on the morning of an alert day, up to two days ahead, in English or Arabic, with no account | `alertFor()` in [`api/_lib.js`](api/_lib.js); the "Alerts" section of the live app |
 | **Web Push with no library.** The encryption and signing are written against Node's `crypto`, and the test decrypts a message the way a phone does | `encrypt()` and `vapid()` in [`api/_lib.js`](api/_lib.js); [`tests/alerts.js`](tests/alerts.js) from line 64 |
 | **The score was checked against a plan written first.** The expected results were committed and tagged before any check ran | [`PREREGISTRATION.md`](PREREGISTRATION.md), git tag `prereg-2026-12-15`; [`analysis/check.mjs`](analysis/check.mjs) |
@@ -164,7 +169,7 @@ Nothing in the app is simulated or made up. Some of it is live, some is real dat
 | Part | Status |
 |---|---|
 | Sea temperature and wind for the next 7 days | **Live.** Fetched from Open-Meteo every time the page opens |
-| The risk levels, the chart colours, "where to look first" | **Live.** Computed in your browser from that forecast |
+| The risk levels, the chart colours, "where to look first" | **Live.** Computed in your browser from that forecast. The warning uses weather only, so it is for every turtle |
 | The page, the Arabic version, the night chart, installing, offline use | **Live** |
 | The alert server | **Live.** Checked on 19 December 2026: `/api/subscribe` answers with the server's public key, and `/api/notify` refuses any call without the secret. The daily job is set for 07:00 Gulf time in [`vercel.json`](vercel.json) |
 | Call 800555 | **Real.** The Abu Dhabi Government line the Environment Agency asks the public to use |
@@ -174,7 +179,7 @@ Nothing in the app is simulated or made up. Some of it is live, some is real dat
 | Part | Status |
 |---|---|
 | The January 2025 replay | **Real, historical.** Open-Meteo's sea temperature and archived wind for 11 to 25 January 2025, scored by today's rules |
-| Tracked turtles near each stretch | **Real, historical.** Satellite tracks of 51 green turtles from 2016 to 2019 (Gulf Green Turtle Project). They show where turtles lived then, not where they are today. The counts are fixed numbers in `js/bard.js` |
+| Tagged turtles near each stretch | **Real, historical, a sample.** Satellite tracks of 51 green turtles from 2016 to 2019 (Gulf Green Turtle Project). They only order the "where to look first" list; the warning covers every turtle. They show where turtles lived then, not where they are today. The counts are fixed numbers in `js/bard.js` |
 | The 44 winters in `analysis/data/` | **Real, historical.** NOAA OISST satellite sea temperature and ERA5 wind, 1982 to 2026 |
 | The numbers about turtles and rescues | **Reported** by the news articles and papers listed in [`EVIDENCE.md`](EVIDENCE.md). We did not check them ourselves |
 

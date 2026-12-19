@@ -241,7 +241,7 @@
 
   <section class="reveal" aria-labelledby="h-places">
     <h2 id="h-places" data-t="placesH">Where to look first today</h2>
-    <p class="note-hand" data-t="placesSub">Highest risk first, then where the most tracked turtles live.</p>
+    <p class="note-hand" data-t="placesSub">Highest risk first, then where more turtles live. The warning is for every turtle on this coast. The counts are a sample of 51 satellite-tagged turtles, used only to order this list.</p>
     <ol id="places" class="places" aria-live="polite"><li class="skeleton"></li></ol>
   </section>
 
@@ -320,7 +320,7 @@ Object.assign(T.en, {
   hint: 'Tap a place on the chart, or pick a day.', nearBtn: 'Nearest to me',
   nearWait: 'Finding you…', nearNo: 'Location is off, so pick a place on the chart instead.',
   nearIs: (p, km) => `Nearest: ${p}, about ${km} km away.`,
-  close: 'Close', seaT: 'Sea', windT: 'Wind', turtlesT: 'Tracked turtles',
+  close: 'Close', seaT: 'Sea', windT: 'Wind', turtlesT: 'Tagged turtles nearby (of 51)',
   from: (d) => `from the ${d}`, dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'],
   offline: (w) => `You're offline. Showing the forecast saved ${w}.`, offlineNone: 'You’re offline and no forecast has been saved yet. The rescue steps and the Call 800555 button still work.',
   toNight: 'Night chart', toDay: 'Day chart',
@@ -346,7 +346,7 @@ Object.assign(T.ar, {
   hint: 'اضغط على مكان في الخريطة، أو اختر يومًا.', nearBtn: 'الأقرب إليّ',
   nearWait: 'جارٍ تحديد موقعك…', nearNo: 'خدمة الموقع مغلقة، فاختر مكانًا من الخريطة بدلًا من ذلك.',
   nearIs: (p, km) => `الأقرب: ${p}، على بعد ${km} كم تقريبًا.`,
-  close: 'إغلاق', seaT: 'البحر', windT: 'الرياح', turtlesT: 'سلاحف متتبَّعة',
+  close: 'إغلاق', seaT: 'البحر', windT: 'الرياح', turtlesT: 'سلاحف متتبَّعة قريبة (من 51)',
   from: (d) => `من ${d}`, dirs: ['الشمال', 'الشمال الشرقي', 'الشرق', 'الجنوب الشرقي', 'الجنوب', 'الجنوب الغربي', 'الغرب', 'الشمال الغربي'],
   offline: (w) => `أنت غير متصل. تُعرض التوقعات المحفوظة ${w}.`, offlineNone: 'أنت غير متصل ولم تُحفظ أي توقعات بعد. خطوات الإنقاذ وزر الاتصال بـ 800555 ما زالت تعمل.',
   toNight: 'خريطة ليلية', toDay: 'خريطة نهارية',

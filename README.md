@@ -58,6 +58,8 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
 
 ## Who it is for
 
+Bard is for every sea turtle on this coast. The warning comes from the sea and the wind, not from tracking any animal.
+
 - **Rangers and volunteer groups**, who can only patrol so much coast: which days to go out, and where to start.
 - **Campers, fishermen and beach visitors** on the Al Dhafra coast: a warning on risky days, and exactly what to do if they find a turtle.
 
@@ -73,9 +75,10 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
    | Strong wind blowing ashore (from the west round to the north-north-east) | 28 km/h or more | 38 km/h or more |
 
    **0 to 1 points is ✓ Low alert, 2 to 3 is ! Stay alert, 4 or more is !! High alert, but only when the water is cold** (a cold-stun needs cold water, so a summer Shamal can never raise a High). The marks ✓, ! and !! sit inside every circle on the chart and on the day ruler, so the risk can be read without reading a word.
-3. The chart colours each stretch by its risk. The "where to look first" list ranks the stretches by risk, then by how many tracked turtles live within 30 km, counted from the Gulf Green Turtle Project's satellite tracks (51 turtles, 7,783 positions).
-4. Anyone who ticks the stretches they care about gets one notification on the morning of an alert day, with a heads-up up to two days ahead. A job runs every day at 07:00 Gulf time with the same forecast and the same rules as the page.
-5. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
+3. The chart colours each stretch by its risk. **The risk comes only from the weather, so the warning is for every turtle on this coast**, whatever its species and whether or not anyone has ever tagged it.
+4. The "where to look first" list ranks the stretches by risk, then by where more turtles live. For that second step only, Bard uses a sample: 51 green turtles that researchers fitted with satellite tags between 2016 and 2019 (the Gulf Green Turtle Project, 7,783 positions). Bard counts how many of them lived within 30 km of each stretch. The 51 are a guide to where turtles gather. They are not the turtles Bard watches, and they play no part in the warning.
+5. Anyone who ticks the stretches they care about gets one notification on the morning of an alert day, with a heads-up up to two days ahead. A job runs every day at 07:00 Gulf time with the same forecast and the same rules as the page.
+6. Anyone who finds a turtle gets the agency's advice and a button that calls 800555.
 
 <p>
 <img src="docs/screenshots/phone-chart.jpg" width="32%" alt="Phone: the chart, the title and the day ruler">
@@ -88,7 +91,7 @@ But a rescue only starts when someone happens to walk past. Nothing tells ranger
 You do not need to be on the coast for any of this.
 
 - **Pick a day.** The ruler under the chart steps through the next 7 days, and every stretch of coast recolours for that day.
-- **Tap a place on the chart.** A note opens with that stretch's risk and the reasons, the sea temperature, the wind and where it comes from, how many tracked turtles live nearby, and its own row for the week.
+- **Tap a place on the chart.** A note opens with that stretch's risk and the reasons, the sea temperature, the wind and where it comes from, how many of the 51 tagged turtles lived nearby, and its own row for the week.
 - **A warning on your phone.** Tick the stretches you care about (or "Tick the ones near me"), choose Stay alert and High alert days or High alert days only, and turn on alerts. On the morning of an alert day Bard sends one notification naming the stretch, the reasons and the 800555 number, with a heads-up up to two days ahead. On iPhone, add Bard to the Home Screen first. Bard keeps only the stretches, the language and the phone's notification address.
 - **Nearest to me.** Uses your phone's location to open the closest stretch. The location stays on your screen and is never sent anywhere.
 - **Found a turtle?** The red bar at the bottom of every screen calls 800555 in one tap. The steps are the agency's own: keep your distance, do not pull off barnacles, say exactly where you are, and follow their instructions.
