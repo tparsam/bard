@@ -45,4 +45,4 @@ Links to every article are in [`analysis/events.csv`](analysis/events.csv) and t
 | # | Claim | Number | Label | Where |
 |---|---|---|---|---|
 | 20 | Testers in round 1 | 2 (a beach visitor and resident, a camper on the Al Dhafra coast); clarity 4 and 4.5 out of 5; both picked the forecast's highest-risk day and found the call button | measured, small sample | [`proof/user-tests/`](proof/user-tests/) |
-| 21 | Round 2 protocol, with its pass rule fixed in advance | 7 timed tasks | — | [`proof/user-tests/PROTOCOL.md`](proof/user-tests/PROTOCOL.md) |
+
