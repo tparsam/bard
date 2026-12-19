@@ -1,6 +1,6 @@
 # Results of the pre-registered checks
 
-Run 15 to 16 Dec 2026. The plan, with every expected result, was fixed first in [`PREREGISTRATION.md`](../PREREGISTRATION.md) (git tag `prereg-2026-12-15`). Checks 1, 2 and 7 are reported below. Checks 3 to 6 are being worked on and will be published with the changes they lead to. Check 8 is the next step: it runs on the rescue centres' daily intake counts.
+Run 15 to 16 Dec 2026. The plan, with every expected result, was fixed first in [`PREREGISTRATION.md`](../PREREGISTRATION.md) (git tag `prereg-2026-12-15`). Checks 1 to 7 are reported below, whether or not they matched what was expected. Check 8 is the next step: it runs on the rescue centres' daily intake counts.
 
 Rebuild everything:
 ```
@@ -16,7 +16,10 @@ Raw numbers: [`results-frozen.json`](results-frozen.json), [`results-current.jso
 |---|---|---|---|---|
 | 1 | Do the two sea-temperature sources agree? | Difference under 1 °C, correlation 0.8+ | Difference 0.39 to 0.75 °C; correlation 0.97 to 0.99; day-to-day changes 0.93 to 0.96 | **Pass** |
 | 2 | Training event (22 Jan 2025) | High on both sources | High on 22 Jan on both; Stay alert from 18 Jan | **Pass** (in-sample) |
-| 3 to 6 | How often High comes up, how unusual January 2025 was, simpler rules, robustness | See the plan | **In progress.** These results will be published with the improvements they led to |
+| 3 | How often High comes up | 10 % of winter days or fewer; no winter above 25 %; close to none outside Nov to Mar | 14.9 % on average; 34 % in the winter of 1982/83; 72 High days outside Nov to Mar | **Above expected** (see change 1) |
+| 4 | How unusual January 2025 was | In the top 5 % of winter days | 14 % of winter days score as high | **Not met** |
+| 5 | Simpler rules | Each misses the training event, or alerts on mostly different days | Cold only and calendar only miss it. Wind only catches it, and shares 51 % of its alert days with Bard | **Mixed** |
+| 6 | Robustness | No move changes High days by more than half; the event stays High in 5 of 6 | Three of six moves change High days by more than half; the event stays High in 4 of 6 | **Not met** |
 | 7 | The forecast as people saw it | 80 %+ agreement 1 day ahead | **95 %** 1 day ahead, 93 % at 2, 92 % at 3; always within one level; 20 of 21 High days forecast as High a day ahead | **Pass** |
 | 8 | Against real strandings | Catches two thirds of spike days | Runs on daily intake counts from a rescue centre | **Next step** |
 
@@ -24,13 +27,15 @@ Raw numbers: [`results-frozen.json`](results-frozen.json), [`results-current.jso
 - **The data Bard runs on is reliable.** Two independent sea-temperature records agree within a degree.
 - **The forecast is stable.** The level forecast a day or three ahead is the same as what then happened on more than 9 days in 10.
 - **Bard flags the January 2025 cold spell.** That is the event the rules were tuned on, so it is a check, not proof.
+- **Bard errs on the side of warning.** It raises High more often than we planned, and a cold spell like January 2025 is not rare by points. Bard's three signs still do more than cold water or the calendar alone; wind alone comes closest.
+- **The score is sensitive to the cooling threshold.** That is the one to settle first when stranding counts arrive.
 - **Next step:** check 8, High alert days against daily intake counts from a rescue centre.
 
 ## Change 1, after registration: High needs cold water
 
 The backtest found High days in summer. For example, Bu Tinah on 20 Jun 1990: water at 30.1 °C, which had cooled by 1.0 °C, and a 40 km/h wind from 313°. Cooling plus a summer Shamal adds up to 4 points with no cold water at all. A turtle is not cold-stunned in 30 °C water.
 
-So from 16 Dec 2026, [`js/bard.js`](../js/bard.js) gives High only when the cold-water sign is present; otherwise the day stays Stay alert. This change comes from biology, not from fitting the data. Nothing else was changed, because with one dated event, any further tuning would only fit that one event. With the change, January 2025 is still High on both sources, and the forecast check is unchanged (95 % agreement a day ahead).
+So from 16 Dec 2026, [`js/bard.js`](../js/bard.js) gives High only when the cold-water sign is present; otherwise the day stays Stay alert. This change comes from biology, not from fitting the data. Nothing else was changed, because with one dated event, any further tuning would only fit that one event. With the change, January 2025 is still High on both sources, and the forecast check is unchanged (95 % agreement a day ahead). High days outside November to March fall from 72 to 6, and High comes up on 14.1 % of winter days instead of 14.9 %. Checks 4 to 6 stay as above (wind only shares 47 % of its alert days; two of six moves change High days by more than half).
 
 ## Details
 
@@ -49,6 +54,23 @@ NOAA OISST v2.1 against Open-Meteo Marine (the app's feed), 336 winter days from
 
 - Open-Meteo is about 0.6 °C colder, as expected: it is a daily minimum, and OISST is a daily mean. That offset is removed before the 1982 to 2026 backtest.
 - Ruwais and Sir Bani Yas fall in the same NOAA cell.
+
+### 3 to 6. The replay of 44 winters
+Pre-registered rules, with today's rules in brackets where they differ:
+
+- **3.** High on 11.7 days a winter on average (11.1), and Stay alert on about 41. The busiest winter was 1982/83, with 31 High days.
+- **4.** The January 2025 spell peaks at 4 points. 14.2 % of winter days since 1982 score 4 or more.
+- **5.** Each simpler rule was set to alert on the same number of days as Bard. Overlap with Bard's High days: cold only 36 %, calendar only 20 %, wind only 51 % (47 %).
+- **6.** Change in High days per winter when one threshold moves:
+
+  | Move | Change | January 2025 stays High |
+  |---|---|---|
+  | Cold water −0.5 °C | −21 % (−23 %) | Yes |
+  | Cold water +0.5 °C | +22 % (+24 %) | Yes |
+  | Cooling −0.5 °C | +98 % (+95 %) | Yes |
+  | Cooling +0.5 °C | −51 % | No |
+  | Wind −5 km/h | +53 % (+42 %) | Yes |
+  | Wind +5 km/h | −33 % (−31 %) | No |
 
 ### 7. The forecast
 - **Source:** the Open-Meteo Previous Runs API, the wind as forecast 1, 2 and 3 days earlier.

@@ -183,13 +183,13 @@ Nothing in the app is simulated or made up. Some of it is live, some is real dat
 | Part | Status |
 |---|---|
 | The alert tests | [`tests/alerts.js`](tests/alerts.js) uses made-up forecasts and a test phone key, and replaces the network. It proves who is told what, and that a phone could decrypt the message |
-| The demo video | The app scenes are recordings of the real page with the live forecast of 18 December 2026. The opening turtle is an illustration, labelled as one. The voice is a computer voice. The video does not show a notification arriving on a phone. Details: [`video/README.md`](video/README.md) |
+| The demo video | The app scenes are recordings of the real page with the live forecast of 18 December 2026. The opening turtle is an illustration, labelled as one. The voice is a computer voice. The alerts scene shows choosing the stretches and the alert level. Details: [`video/README.md`](video/README.md) |
 
 ### Not proven yet
 
 - **The thresholds are our judgement.** They were set by hand from one dated event, the cold spell of 18 to 22 January 2025, and from the published Gulf temperature range. Flagging that event shows the rules do what they were built to do. It is not independent proof.
 - **Bard has not been compared with stranding records.** The public record gives one precisely dated stranding spike. The real test (check 8) needs a rescue centre's daily intake counts, and we do not have them. Bard does not claim to have saved a turtle.
-- **Bard raises High alert more often than we planned.** The numbers from `node analysis/check.mjs current`, also in [`analysis/results-current.json`](analysis/results-current.json):
+- **Bard raises High alert more often than we planned.** The numbers from `node analysis/check.mjs current`, also in [`analysis/results-current.json`](analysis/results-current.json) and written up in [`analysis/RESULTS.md`](analysis/RESULTS.md):
 
   | Check | Expected, written first | What the replay of 44 winters gives |
   |---|---|---|
@@ -205,7 +205,3 @@ Nothing in the app is simulated or made up. Some of it is live, some is real dat
   In plain words: the data and the forecast are reliable, and Bard errs on the side of warning. Without stranding counts we cannot yet say how many of its High days were real.
 - **Two people have tried it.** A beach visitor and a camper, both on the earlier wording of the levels. Their answers are in [`proof/user-tests/`](proof/user-tests/).
 - **Bard is not an official service.** It is not run or endorsed by the Environment Agency Abu Dhabi or any rescue centre.
-
-## 6. Partnership
-
-We do not claim the partnership bonus. Bard was built without a partner, on open data.
