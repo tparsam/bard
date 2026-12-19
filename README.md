@@ -4,6 +4,8 @@ A sea chart of the Al Dhafra coast that warns which days this week are cold and 
 
 **Try it here: https://bard-mu.vercel.app** (on a phone, choose Add to Home Screen to install it as an app)
 
+**Watch the demo: [proof/demo.mp4](proof/demo.mp4)** (2 minutes 26 seconds, with captions; [how it was made](video/README.md))
+
 Tatweer Hackathon Edition 2, Track 1 (Environment), Al Dhafra, UAE
 
 ![The opening screen: a hand-drawn chart of the Al Dhafra coast, each stretch of coast marked by today's cold-stun risk, with a day ruler underneath](docs/screenshots/opening.jpg)
@@ -74,6 +76,8 @@ One commit was both written and pushed on 18 December 2026:
 
 - `7939aa8` phone alerts (`api/`, `tests/alerts.js`, `scripts/vapid.js`, `vercel.json`, `sw.js`), the one-column layout and the cleaner chart (`index.html`, `js/`), and new screenshots
 
+The demo video and the scripts that made it (`proof/demo.mp4`, `proof/demo.srt`, `video/`) were also added after 15 December.
+
 What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, phone alerts for the stretches you choose, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay, and so do the phone alerts (`node tests/alerts.js`). The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
 
 ### Phone alerts: how they are sent
@@ -131,6 +135,8 @@ scripts/              turtle-counts.js rebuilds the tracked-turtle counts; vapid
 docs/                 DESIGN.md (the look) and the screenshots in this README
 proof/user-tests/     tester feedback (roles only) and the round 2 protocol
 proof/partnership/    the data request to rescue centres
+proof/demo.mp4        the demo video, with its captions in demo.srt
+video/                the scripts that made the demo video, and what in it is real
 analysis/             the checks of the score: data download, checks, events, RESULTS.md
 PREREGISTRATION.md    what the checks had to show, written before running them
 EVIDENCE.md           every number, labelled and sourced

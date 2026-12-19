@@ -1,0 +1,160 @@
+1
+00:00:00,600 --> 00:00:03,294
+This is the sea off Al Dhafra, in Abu Dhabi.
+
+2
+00:00:03,294 --> 00:00:07,463
+About five and a half thousand sea turtles live in these waters.
+
+3
+00:00:07,713 --> 00:00:12,678
+A turtle is cold-blooded. Its body is only as warm as the water around it.
+
+4
+00:00:12,928 --> 00:00:17,236
+In January 2025, a strong north-west wind blew for days,
+
+5
+00:00:17,236 --> 00:00:20,410
+and the sea off Bu Tinah kept cooling.
+
+6
+00:00:20,560 --> 00:00:25,000
+In cold like that, a turtle becomes too weak to swim or dive. It floats,
+
+7
+00:00:25,000 --> 00:00:27,039
+and the waves push it ashore.
+
+8
+00:00:27,289 --> 00:00:31,530
+It lives only if somebody finds it in time. On a long, quiet coast,
+
+9
+00:00:31,530 --> 00:00:33,299
+that comes down to luck.
+
+10
+00:00:33,549 --> 00:00:36,372
+Nothing tells a ranger which days are dangerous,
+
+11
+00:00:36,372 --> 00:00:38,386
+or which beach to check first.
+
+12
+00:00:38,736 --> 00:00:42,143
+So we built Bard. In Arabic, bard means cold.
+
+13
+00:00:42,593 --> 00:00:44,096
+Bard is a free web page.
+
+14
+00:00:44,096 --> 00:00:50,481
+It reads the live forecast of sea temperature and wind for seven stretches of the Al Dhafra coast.
+
+15
+00:00:50,631 --> 00:00:55,122
+Each day, every stretch gets one of three marks. Low alert, stay alert,
+
+16
+00:00:55,122 --> 00:00:56,257
+or high alert.
+
+17
+00:00:56,407 --> 00:00:59,658
+Tap a stretch to see why. The sea temperature, the wind,
+
+18
+00:00:59,658 --> 00:01:02,289
+and how many tracked turtles live nearby.
+
+19
+00:01:02,439 --> 00:01:06,721
+A list ranks where to look first. The highest risk, then the most turtles.
+
+20
+00:01:06,871 --> 00:01:10,892
+If you find a turtle, the steps are the Environment Agency's own,
+
+21
+00:01:10,892 --> 00:01:13,926
+and one tap calls eight hundred, triple five.
+
+22
+00:01:14,076 --> 00:01:17,863
+And you don't have to keep checking. Tick the stretches you care about,
+
+23
+00:01:17,863 --> 00:01:21,810
+and Bard sends your phone one notification on the morning of an alert day,
+
+24
+00:01:21,810 --> 00:01:23,713
+with a heads-up two days ahead.
+
+25
+00:01:23,863 --> 00:01:25,932
+It works in Arabic, as a night chart,
+
+26
+00:01:25,932 --> 00:01:28,977
+and without signal once it is saved on your phone.
+
+27
+00:01:29,327 --> 00:01:33,929
+Does it work? We replayed that cold spell of January 2025.
+
+28
+00:01:34,079 --> 00:01:37,771
+For four days, Bard says stay alert. On the twenty-second,
+
+29
+00:01:37,771 --> 00:01:43,818
+with the sea at nineteen point six degrees and a north wind of thirty-eight kilometres an hour,
+
+30
+00:01:43,818 --> 00:01:46,364
+Bu Tinah turns to high alert. That week,
+
+31
+00:01:46,364 --> 00:01:50,051
+turtles were reported washing ashore on UAE beaches.
+
+32
+00:01:50,401 --> 00:01:52,999
+We wrote our tests down before running them,
+
+33
+00:01:52,999 --> 00:01:57,072
+then replayed forty-four winters of satellite records. One day ahead,
+
+34
+00:01:57,072 --> 00:02:01,809
+the alert level matched what happened on ninety-five percent of winter days.
+
+35
+00:02:02,059 --> 00:02:05,788
+The test also caught a flaw. High alerts in warm summer water.
+
+36
+00:02:05,788 --> 00:02:07,962
+We fixed it, and we reported it.
+
+37
+00:02:08,212 --> 00:02:11,016
+Two people have tried it so far. A beach visitor,
+
+38
+00:02:11,016 --> 00:02:14,278
+and a camper on this coast. Both picked the day to watch,
+
+39
+00:02:14,278 --> 00:02:16,931
+and both went straight to the call button.
+
+40
+00:02:17,281 --> 00:02:20,838
+Bard. Know the cold days, before the turtles wash ashore.
+

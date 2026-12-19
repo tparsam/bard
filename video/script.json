@@ -1,0 +1,127 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "place",
+   "shot": "sea",
+   "after": 0.5,
+   "text": "This is the sea off Al Dhafra, in Abu Dhabi. About five and a half thousand sea turtles live in these waters."
+  },
+  {
+   "id": "blood",
+   "shot": "swim",
+   "after": 0.5,
+   "text": "A turtle is cold-blooded. Its body is only as warm as the water around it."
+  },
+  {
+   "id": "jan",
+   "shot": "cool",
+   "after": 0.4,
+   "text": "In January 2025, a strong north-west wind blew for days, and the sea off Bu Tinah kept cooling."
+  },
+  {
+   "id": "weak",
+   "shot": "float",
+   "after": 0.5,
+   "text": "In cold like that, a turtle becomes too weak to swim or dive. It floats, and the waves push it ashore."
+  },
+  {
+   "id": "luck",
+   "shot": "beach",
+   "after": 0.5,
+   "text": "It lives only if somebody finds it in time. On a long, quiet coast, that comes down to luck."
+  },
+  {
+   "id": "gap",
+   "shot": "beach",
+   "after": 0.6,
+   "text": "Nothing tells a ranger which days are dangerous, or which beach to check first."
+  },
+  {
+   "id": "name",
+   "shot": "title",
+   "after": 0.7,
+   "text": "So we built Bard. In Arabic, bard means cold."
+  },
+  {
+   "id": "what",
+   "shot": "app_open",
+   "after": 0.4,
+   "text": "Bard is a free web page. It reads the live forecast of sea temperature and wind for seven stretches of the Al Dhafra coast."
+  },
+  {
+   "id": "marks",
+   "shot": "app_ruler",
+   "after": 0.4,
+   "text": "Each day, every stretch gets one of three marks. Low alert, stay alert, or high alert."
+  },
+  {
+   "id": "tap",
+   "shot": "app_card",
+   "after": 0.4,
+   "text": "Tap a stretch to see why. The sea temperature, the wind, and how many tracked turtles live nearby."
+  },
+  {
+   "id": "rank",
+   "shot": "app_list",
+   "after": 0.4,
+   "text": "A list ranks where to look first. The highest risk, then the most turtles."
+  },
+  {
+   "id": "found",
+   "shot": "app_found",
+   "after": 0.4,
+   "text": "If you find a turtle, the steps are the Environment Agency's own, and one tap calls eight hundred, triple five."
+  },
+  {
+   "id": "alerts",
+   "shot": "app_alerts",
+   "after": 0.4,
+   "text": "And you don't have to keep checking. Tick the stretches you care about, and Bard sends your phone one notification on the morning of an alert day, with a heads-up two days ahead."
+  },
+  {
+   "id": "arabic",
+   "shot": "app_ar",
+   "after": 0.6,
+   "text": "It works in Arabic, as a night chart, and without signal once it is saved on your phone."
+  },
+  {
+   "id": "replay",
+   "shot": "app_past",
+   "after": 0.4,
+   "text": "Does it work? We replayed that cold spell of January 2025."
+  },
+  {
+   "id": "high",
+   "shot": "app_past",
+   "after": 0.6,
+   "text": "For four days, Bard says stay alert. On the twenty-second, with the sea at nineteen point six degrees and a north wind of thirty-eight kilometres an hour, Bu Tinah turns to high alert. That week, turtles were reported washing ashore on U A E beaches."
+  },
+  {
+   "id": "prereg",
+   "shot": "card_95",
+   "after": 0.5,
+   "text": "We wrote our tests down before running them, then replayed forty-four winters of satellite records. One day ahead, the alert level matched what happened on ninety-five percent of winter days."
+  },
+  {
+   "id": "flaw",
+   "shot": "card_flaw",
+   "after": 0.5,
+   "text": "The test also caught a flaw. High alerts in warm summer water. We fixed it, and we reported it."
+  },
+  {
+   "id": "people",
+   "shot": "card_people",
+   "after": 0.6,
+   "text": "Two people have tried it so far. A beach visitor, and a camper on this coast. Both picked the day to watch, and both went straight to the call button."
+  },
+  {
+   "id": "end",
+   "shot": "end",
+   "after": 2.0,
+   "text": "Bard. Know the cold days, before the turtles wash ashore."
+  }
+ ],
+ "lang": "en-us"
+}
