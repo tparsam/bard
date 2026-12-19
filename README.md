@@ -4,7 +4,7 @@ A sea chart of the Al Dhafra coast that warns which days this week are cold and 
 
 **Try it here: https://bard-mu.vercel.app** (on a phone, choose Add to Home Screen to install it as an app)
 
-**Watch the demo: [proof/demo.mp4](proof/demo.mp4)** (2 minutes 26 seconds, with captions; [how it was made](video/README.md))
+**Watch the demo: [proof/demo.mp4](https://vimeo.com/1256654771?share=copy&fl=sv&fe=ci)** (2 minutes 26 seconds, with captions; [how it was made](video/README.md))
 
 Tatweer Hackathon Edition 2, Track 1 (Environment), Al Dhafra, UAE
 
