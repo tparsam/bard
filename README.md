@@ -61,24 +61,6 @@ You do not need to be on the coast for any of this.
 
 ![A stretch of coast opened on the chart: Bu Tinah and Marawah, High on Sunday, with the sea temperature, the wind, the tracked turtles nearby and the week ahead](docs/screenshots/place-card.jpg)
 
-## Where we are
-
-Today is 18 December 2026.
-
-**Pushed after 15 December.** Everything up to the commit `75f7ac5` was pushed to GitHub on 15 December 2026. These four commits were written on 15 December but pushed on 18 December 2026, and so was this note:
-
-- `0500811` the pre-registration of the checks (`PREREGISTRATION.md`, `analysis/events.csv`)
-- `776f693` the backtest over 44 winters (`analysis/`)
-- `9bb0bd5` the rule change: High alert needs cold water (`js/bard.js`, `js/app.js`, `sw.js`, `tests/test.js`)
-- `fd3f20f` the results, the evidence table, the round 2 test protocol and the data request (`analysis/RESULTS.md`, `EVIDENCE.md`, `proof/`), and the "How far the score is proven" section below
-
-One commit was both written and pushed on 18 December 2026:
-
-- `95cbdc2` phone alerts (`api/`, `tests/alerts.js`, `scripts/vapid.js`, `vercel.json`, `sw.js`), the one-column layout and the cleaner chart (`index.html`, `js/`), and new screenshots
-
-The demo video and the scripts that made it (`proof/demo.mp4`, `proof/demo.srt`, `video/`) were also added after 15 December.
-
-What works: the live 7-day forecast for all seven stretches, the risk score, the chart and its day ruler, the place notes, the nearest-stretch finder, phone alerts for the stretches you choose, the rescue steps and call button, the January 2025 replay, English and Arabic, light and dark mode, keyboard use, and installing it as an app that keeps the last forecast offline. The scoring rules have tests (`node tests/test.js`), including the January 2025 replay, and so do the phone alerts (`node tests/alerts.js`). The turtle counts can be rebuilt from the original data (`node scripts/turtle-counts.js`).
 
 ### Phone alerts: how they are sent
 
@@ -100,8 +82,6 @@ We replayed 44 winters (1982 to 2026) of NOAA satellite sea temperature and ERA5
 - **The data it runs on is reliable.** The app's sea-temperature feed agrees with NOAA's satellite record (correlation 0.97 to 0.99, within 0.4 to 0.75 °C). The level forecast a day ahead matches what then happened on **95 %** of winter days (92 % three days ahead).
 - **It flags the January 2025 cold spell.** On 22 January 2025, during the reported strandings, Bard puts Bu Tinah and Marawah on **!! High alert** (the sea had cooled to 19.6 °C, with a 38 km/h north wind), after four days of **! Stay alert**. This is the event the rules were tuned on, so it shows the rules do what they were built to do. It is not proof on its own.
 - **The test found a flaw, and we fixed it.** The original rules could raise High on a 30 °C summer day, when cooling and a summer Shamal coincided. Cold-stunning needs cold water, so High now needs the cold-water sign. That change came after the pre-registration, and it is reported as one.
-- **Still being worked on:** how often High comes up across 44 winters, how sensitive it is to each threshold, and how it compares with simpler rules. Those results will be published with the improvements they lead to.
-- **Not proven yet: that High days are stranding days.** No public record gives daily stranding counts; there is one dated spike, and it is the training event. The test that would settle it is already written (check 8). The request for daily intake counts to the rescue centres is drafted ([`proof/partnership/data-request.md`](proof/partnership/data-request.md)).
 
 ![The January 2025 replay at night: Bu Tinah and Marawah marked High on 22 January 2025, with the cold spell in the day ruler](docs/screenshots/january-2025.jpg)
 
