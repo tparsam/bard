@@ -22,6 +22,8 @@ Tatweer Hackathon Edition 2, Track 1 (Environment), Al Dhafra, UAE
 | Novelty | [What already exists, and how Bard is different](#what-already-exists-and-how-bard-is-different) |
 | Feasibility and impact | [Who runs it, and what it costs](#who-runs-it-and-what-it-costs) · [how far the score is proven](#how-far-the-score-is-proven) |
 
+**All the proof in one file: [`JUDGES.md`](JUDGES.md)** (see it working, the data-flow diagram, how to run it, what is new, and what is live or historical).
+
 Pitch deck: [8 slides](deck/Bard-pitch-deck.pdf). Every number in this README is sourced in [`EVIDENCE.md`](EVIDENCE.md).
 
 ## Changes since Milestone 3
@@ -139,8 +141,8 @@ python3 -m http.server 8000     # then open http://localhost:8000
 node tests/test.js              # the risk rules, including the January 2025 replay
 node tests/alerts.js            # phone alerts: who is told what, the encryption, the two endpoints
 node scripts/turtle-counts.js occurrence.txt   # rebuild the tracked-turtle counts
-node analysis/fetch.mjs         # download 44 winters of sea temperature and wind (about 10 min)
-node analysis/check.mjs current # run the pre-registered checks (frozen: the rules as registered)
+node analysis/check.mjs current # run the pre-registered checks on the data in analysis/data/ (frozen: the rules as registered)
+node analysis/fetch.mjs         # optional: download that data again (10 minutes or more)
 ```
 
 Where things are:
@@ -163,6 +165,7 @@ proof/demo.mp4        the demo video, with its captions in demo.srt
 deck/                 the pitch deck: Bard-pitch-deck.pdf (8 slides) and its source, index.html
 video/                the scripts that made the demo video, and what in it is real
 analysis/             the checks of the score: data download, checks, events, RESULTS.md
+JUDGES.md             all the proof for the judges in one file
 PREREGISTRATION.md    what the checks had to show, written before running them
 EVIDENCE.md           every number, labelled and sourced
 ```
