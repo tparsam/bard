@@ -71,11 +71,13 @@ The page is static; three small files under `api/` do the sending on Vercel, wit
 - Setup, once, in the Vercel project: run `node scripts/vapid.js` and add `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`; add `CRON_SECRET` (any long random string); add an Upstash Redis store from the Storage tab (it provides `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Then redeploy.
 
 
+## Who has tried it
+
 Two possible users have tried it: a beach visitor and resident, and a camper on the Al Dhafra coast. Both rated it clear (4 and 4.5 out of 5), both picked the week's highest-risk day as the one to watch, both went straight to the Call 800555 button when asked what they would do if they found a turtle, and both said they would share it, with family and friends and with other campers. Neither asked for a change. Their answers are in [`proof/user-tests/`](proof/user-tests/), roles only and published with their consent. Both tried it on 15 December, before phone alerts and the one-column layout were added, so those two changes have not been tested by users yet.
 
 ## How far the score is proven
 
-We tested the score the way a scientist would, and wrote down what it had to show **before** running anything: [`PREREGISTRATION.md`](PREREGISTRATION.md), frozen with the git tag `prereg-2026-12-15`. The results so far are in [`analysis/RESULTS.md`](analysis/RESULTS.md). Every number in this README is labelled and sourced in [`EVIDENCE.md`](EVIDENCE.md).
+We tested the score the way a scientist would, and wrote down what it had to show **before** running anything: [`PREREGISTRATION.md`](PREREGISTRATION.md). The plan as first written is frozen at the git tag `prereg-2026-12-15`. The results so far are in [`analysis/RESULTS.md`](analysis/RESULTS.md). Every number in this README is labelled and sourced in [`EVIDENCE.md`](EVIDENCE.md).
 
 We replayed 44 winters (1982 to 2026) of NOAA satellite sea temperature and ERA5 wind for all seven stretches, and checked the forecasts as they were issued.
 
@@ -114,7 +116,6 @@ tests/alerts.js       tests for the phone alerts
 scripts/              turtle-counts.js rebuilds the tracked-turtle counts; vapid.js makes the alert keys
 docs/                 DESIGN.md (the look) and the screenshots in this README
 proof/user-tests/     tester feedback (roles only) and the round 2 protocol
-proof/partnership/    the data request to rescue centres
 proof/demo.mp4        the demo video, with its captions in demo.srt
 video/                the scripts that made the demo video, and what in it is real
 analysis/             the checks of the score: data download, checks, events, RESULTS.md

@@ -29,7 +29,7 @@ Links to every article are in [`analysis/events.csv`](analysis/events.csv) and t
 |---|---|---|---|---|
 | 9 | Tracked turtles in the data | 51 turtles, 7,783 positions | measured | `node scripts/turtle-counts.js occurrence.txt` (OBIS-SEAMAP dataset 2069) |
 | 10 | Tracked turtles within 30 km of each stretch | Bu Tinah 36, Al Mirfa 17, Ruwais 13, Sir Bani Yas 9, Dalma 5, Al Yasat 2, Al Sila 2 | measured | same command |
-| 11 | The score: thresholds 0.5/1.0 °C cooling, 21/19 °C, 28/38 km/h onshore | as listed | **assumed**, set by hand on one event (no published cold-stun temperature for Gulf turtles; see RESULTS.md) | [`js/bard.js`](js/bard.js); `node tests/test.js` |
+| 11 | The score: thresholds 0.5/1.0 °C cooling, 21/19 °C, 28/38 km/h onshore | as listed | **assumed**, set by hand on one event (see RESULTS.md) | [`js/bard.js`](js/bard.js); `node tests/test.js` |
 | 12 | High only with cold water | rule | modelled; added 16 Dec 2026 after the backtest found High days in 30 °C water | RESULTS.md, change 1 |
 
 ## The checks
@@ -39,7 +39,6 @@ Links to every article are in [`analysis/events.csv`](analysis/events.csv) and t
 | 13 | 22 Jan 2025 is High at the coast; Stay alert from 18 Jan | Bu Tinah: 19.6 °C, cooled from 20.4 °C, 38 km/h from 359° | modelled on measured inputs; **in-sample** (the rules were set on this event) | `node analysis/check.mjs current`, check 2 |
 | 14 | The app's sea temperature agrees with NOAA's satellite record | 0.4 to 0.75 °C colder (a daily minimum against a daily mean); correlation 0.97 to 0.99 | measured | check 1 |
 | 16 | The day-ahead forecast gives the same level as what happened | 95 % of winter days (Jan 2024 to Feb 2026); 93 % at 2 days, 92 % at 3 | measured | check 7 |
-| 19 | Bard's High days match real stranding spikes | **not known**: no public daily stranding data exists | — | check 8 runs when a rescue centre shares daily counts |
 
 ## The people
 

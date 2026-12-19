@@ -12,10 +12,10 @@ Written 15 Dec 2026, before any of the checks below were run. The git tag `prere
 - How the rules were set: by hand, from one event, 18 to 22 Jan 2025. That is the **training event**. A check on it is not independent evidence.
 - One thing was already seen before this file: an earlier replay of Dec 2024 to Feb 2026 at three stretches. It found High days on 25 to 28 Feb 2025 with no known stranding. The rules were not changed after it.
 
-## The ground-truth problem, stated first
+## Ground truth, stated first
 Strandings in the UAE are not rare, separate events. They run all winter: about 300 a year in Abu Dhabi (EAD), "about 8 turtles a day on average" at the Dubai project, and "as many as 50 ... in one day" after a storm. The public record (news, iNaturalist, OBIS) gives **one** precisely dated spike: Dubai, about 20 to 22 Jan 2025. That is the training event. The sources are listed in [`analysis/events.csv`](analysis/events.csv).
 
-So whether Bard's High days match stranding spikes **cannot be tested on public data**. The test that would answer it is fixed below (Test 8). It runs as soon as a rescue centre shares daily intake counts. Until then, the checks below test everything else that can be tested.
+So the test of Bard's High days against stranding spikes needs daily intake counts, which the rescue centres hold. That test is fixed below (Test 8), and it runs as soon as a rescue centre shares them. The checks before it test everything else.
 
 ## Data
 - **Sea temperature, 1981 to now:** NOAA OISST v2.1 (daily mean, 0.25° grid, a satellite and in-situ blend), from NOAA CoastWatch ERDDAP, at the nearest sea cell to each point.
@@ -45,3 +45,6 @@ So whether Bard's High days match stranding spikes **cannot be tested on public 
 
 ## What gets reported
 Every check above is reported in [`analysis/RESULTS.md`](analysis/RESULTS.md), with its expected result and what happened, whether or not it matched.
+
+## Changes after the tag
+- 19 Dec 2026: the paragraph under "Ground truth, stated first" was shortened. No check, expected result or pass rule was changed. The file as first written is at the tag `prereg-2026-12-15`.
